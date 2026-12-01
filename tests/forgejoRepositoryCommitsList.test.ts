@@ -2,7 +2,7 @@ import { expect, test } from "bun:test"
 import { forgejoRepositoryCommitsList, forgejoRepositoryGet, forgejoRestTransportCreate } from "../src/index.js"
 
 const commits = [
-  { sha: "abc123", commit: { message: "initial commit", author: { name: "Fabian", email: "fabian@example.test" } } },
+  { sha: "abc123", commit: { message: "initial commit", author: { name: "Alex", email: "alex@example.test" } } },
   { sha: "def456", commit: { message: "second commit" } },
 ]
 
@@ -17,7 +17,7 @@ function commitsTransportCreate(calls: { path: string; query: string }[]) {
         JSON.stringify({
           id: 3,
           name: "demos",
-          full_name: "webflows/demos",
+          full_name: "example-org/demos",
           private: true,
           permissions: { pull: true, push: true, admin: true },
         }),
@@ -34,12 +34,12 @@ test("repository commits list sends the limit query and returns parsed commits",
   const calls: { path: string; query: string }[] = []
   const transport = commitsTransportCreate(calls)
 
-  const listed = await forgejoRepositoryCommitsList(transport, "webflows/demos", { limit: 5 })
+  const listed = await forgejoRepositoryCommitsList(transport, "example-org/demos", { limit: 5 })
   expect(listed.success).toBe(true)
   if (!listed.success) return
   expect(listed.data[0]?.sha).toBe("abc123")
   expect(listed.data[0]?.commit?.message).toBe("initial commit")
-  expect(calls).toEqual([{ path: "/api/v1/repos/webflows/demos/commits", query: "limit=5" }])
+  expect(calls).toEqual([{ path: "/api/v1/repos/example-org/demos/commits", query: "limit=5" }])
 })
 
 test("repository commits list rejects invalid inputs before using transport", async () => {
@@ -55,7 +55,7 @@ test("repository commits list rejects invalid inputs before using transport", as
   if (!transport.success) return
 
   expect((await forgejoRepositoryCommitsList(transport.data, "", { limit: 5 })).success).toBe(false)
-  expect((await forgejoRepositoryCommitsList(transport.data, "webflows/demos", { limit: 0 })).success).toBe(false)
+  expect((await forgejoRepositoryCommitsList(transport.data, "example-org/demos", { limit: 0 })).success).toBe(false)
   expect(requests).toBe(0)
 })
 
@@ -63,9 +63,9 @@ test("repository get exposes permissions for access checks", async () => {
   const calls: { path: string; query: string }[] = []
   const transport = commitsTransportCreate(calls)
 
-  const gotten = await forgejoRepositoryGet(transport, "webflows/demos")
+  const gotten = await forgejoRepositoryGet(transport, "example-org/demos")
   expect(gotten.success).toBe(true)
   if (!gotten.success) return
   expect(gotten.data.permissions?.admin).toBe(true)
-  expect(calls).toEqual([{ path: "/api/v1/repos/webflows/demos", query: "" }])
+  expect(calls).toEqual([{ path: "/api/v1/repos/example-org/demos", query: "" }])
 })

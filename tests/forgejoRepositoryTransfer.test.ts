@@ -5,7 +5,7 @@ import {
   forgejoRestTransportCreate,
 } from "../src/index.js"
 
-const repository = { id: 3, name: "demos", full_name: "webflows/demos", private: true }
+const repository = { id: 3, name: "demos", full_name: "example-org/demos", private: true }
 
 type RecordedCall = { path: string; method: string; body?: unknown }
 
@@ -32,15 +32,15 @@ test("repository transfer create posts the new owner to the transfer path", asyn
   const calls: RecordedCall[] = []
   const transport = transferTransportCreate(calls, repository)
 
-  const created = await forgejoRepositoryTransferCreate(transport, "contentoren/demos", { newOwner: "webflows" })
+  const created = await forgejoRepositoryTransferCreate(transport, "contentoren/demos", { newOwner: "example-org" })
   expect(created.success).toBe(true)
   if (!created.success) return
-  expect(created.data.full_name).toBe("webflows/demos")
+  expect(created.data.full_name).toBe("example-org/demos")
   expect(calls).toEqual([
     {
       path: "/api/v1/repos/contentoren/demos/transfer",
       method: "POST",
-      body: { new_owner: "webflows" },
+      body: { new_owner: "example-org" },
     },
   ])
 })
@@ -51,12 +51,12 @@ test("repository transfer create forwards team ids and preserves a pending trans
   const transport = transferTransportCreate(calls, pending)
 
   const created = await forgejoRepositoryTransferCreate(transport, "contentoren/demos", {
-    newOwner: "webflows",
+    newOwner: "example-org",
     teamIds: [1, 2],
   })
   expect(created.success).toBe(true)
   if (!created.success) return
-  expect(calls[0]?.body).toEqual({ new_owner: "webflows", team_ids: [1, 2] })
+  expect(calls[0]?.body).toEqual({ new_owner: "example-org", team_ids: [1, 2] })
   expect("repo_transfer" in created.data && created.data.repo_transfer !== null).toBe(true)
 })
 
@@ -81,13 +81,13 @@ test("repository transfer operations reject invalid inputs before using transpor
   expect(transport.success).toBe(true)
   if (!transport.success) return
 
-  expect((await forgejoRepositoryTransferCreate(transport.data, "", { newOwner: "webflows" })).success).toBe(false)
+  expect((await forgejoRepositoryTransferCreate(transport.data, "", { newOwner: "example-org" })).success).toBe(false)
   expect((await forgejoRepositoryTransferCreate(transport.data, "contentoren/demos", {})).success).toBe(false)
   expect((await forgejoRepositoryTransferCreate(transport.data, "contentoren/demos", { newOwner: "  " })).success).toBe(
     false,
   )
   expect(
-    (await forgejoRepositoryTransferCreate(transport.data, "contentoren/demos", { newOwner: "webflows", teamIds: [0] }))
+    (await forgejoRepositoryTransferCreate(transport.data, "contentoren/demos", { newOwner: "example-org", teamIds: [0] }))
       .success,
   ).toBe(false)
   expect((await forgejoRepositoryTransferAccept(transport.data, "")).success).toBe(false)
