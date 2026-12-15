@@ -45,6 +45,7 @@ test("repository resources validate, map, parse, and use the existing transport"
       const body = typeof init?.body === "string" ? JSON.parse(init.body) : undefined
       calls.push({ url, method, ...(body === undefined ? {} : { body }) })
       const path = new URL(url).pathname
+      if (method === "GET" && path === "/api/v1/user") return new Response(JSON.stringify({ login: "alice" }))
       if (method === "GET" && path.endsWith("/contents")) {
         return new Response(JSON.stringify([{ name: "README.md", path: "README.md", type: "file" }]), { status: 200 })
       }
@@ -69,7 +70,7 @@ test("repository resources validate, map, parse, and use the existing transport"
     private: true,
   })
   expect(created.success).toBe(true)
-  expect(calls[0]).toEqual({
+  expect(calls[1]).toEqual({
     url: "https://forgejo.example.test/api/v1/orgs/team%2Fa/repos",
     method: "POST",
     body: { name: "demo", private: true, auto_init: false, default_branch: "main" },

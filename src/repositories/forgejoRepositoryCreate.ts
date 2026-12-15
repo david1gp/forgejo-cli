@@ -2,6 +2,7 @@ import * as a from "valibot"
 import { createResult, createResultError } from "#result"
 import type { ForgejoResult } from "../errors/forgejoResult.js"
 import type { ForgejoRestTransport } from "../http/forgejoRestTransportCreate.js"
+import { forgejoUserCurrentGet } from "../users/forgejoUserCurrentGet.js"
 import {
   forgejoRepositoryCreateOptionsSchema,
   type ForgejoRepositoryCreateOptions,
@@ -28,8 +29,17 @@ export async function forgejoRepositoryCreate(
     ...(trustModel === undefined ? {} : { trust_model: trustModel }),
     ...(objectFormatName === undefined ? {} : { object_format_name: objectFormatName }),
   }
+  let path = "/api/v1/user/repos"
+  if (organization !== undefined) {
+    const user = await forgejoUserCurrentGet(transport)
+    if (!user.success) return user
+    if (!user.data.login) return createResultError(op, "Authenticated user response is missing a login")
+    if (organization.toLowerCase() !== user.data.login.toLowerCase()) {
+      path = `/api/v1/orgs/${encodeURIComponent(organization)}/repos`
+    }
+  }
   const response = await transport.request({
-    path: organization === undefined ? "/api/v1/user/repos" : `/api/v1/orgs/${encodeURIComponent(organization)}/repos`,
+    path,
     method: "POST",
     body,
   })
