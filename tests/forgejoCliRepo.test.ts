@@ -161,6 +161,8 @@ test("uses organization precedence for omitted repository-owner targets", async 
   const requests: string[] = []
   const fetch: ForgejoFetch = async (input) => {
     requests.push(String(input))
+    // An organization is only bypassed when it is the authenticated user's own namespace, so answer the user lookup.
+    if (String(input).endsWith("/api/v1/user")) return new Response(JSON.stringify({ login: "alice" }), { status: 200 })
     return new Response(JSON.stringify({ name: "demo", full_name: "team/demo" }), { status: 201 })
   }
   const persisted = { ...env, FORGEJO_CONFIG_FILE: configurationPath }
@@ -192,8 +194,11 @@ test("uses organization precedence for omitted repository-owner targets", async 
   expect(environmentDefaulted.success).toBe(true)
   expect(explicit.success).toBe(true)
   expect(requests).toEqual([
+    "https://forgejo.example.test/api/v1/user",
     "https://forgejo.example.test/api/v1/orgs/persisted-team/repos",
+    "https://forgejo.example.test/api/v1/user",
     "https://forgejo.example.test/api/v1/orgs/team/repos",
+    "https://forgejo.example.test/api/v1/user",
     "https://forgejo.example.test/api/v1/orgs/explicit/repos",
   ])
 })
@@ -414,6 +419,7 @@ test("uses a dotenv personal namespace while preserving an explicit CLI organiza
   const requests: string[] = []
   const fetch: ForgejoFetch = async (input) => {
     requests.push(String(input))
+    if (String(input).endsWith("/api/v1/user")) return new Response(JSON.stringify({ login: "alice" }), { status: 200 })
     return new Response(JSON.stringify({ name: "demo", full_name: "alice/demo" }), { status: 201 })
   }
   const previousDirectory = process.cwd()
@@ -450,6 +456,7 @@ test("uses a dotenv personal namespace while preserving an explicit CLI organiza
   }
   expect(requests).toEqual([
     "https://forgejo.example.test/api/v1/user/repos",
+    "https://forgejo.example.test/api/v1/user",
     "https://forgejo.example.test/api/v1/orgs/explicit-team/repos",
   ])
 })
