@@ -2,7 +2,7 @@ import * as a from "valibot"
 import { createResult, createResultError } from "#result"
 import type { ForgejoResult } from "../errors/forgejoResult.js"
 import type { ForgejoRepositoryIdentifier } from "../repositories/forgejoRepositoryIdentifierSchema.js"
-import { forgejoPullRequestSchema, type ForgejoPullRequest } from "./forgejoPullRequestSchema.js"
+import { type ForgejoPullRequest, forgejoPullRequestSchema } from "./forgejoPullRequestSchema.js"
 
 export function forgejoPullRequestResponseParse(
   input: unknown,

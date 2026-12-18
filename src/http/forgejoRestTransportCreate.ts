@@ -1,17 +1,17 @@
-import { createResult, createResultError, resultTryParsingFetchErr } from "#result"
 import * as a from "valibot"
-import { forgejoBaseUrlParse } from "../hosts/forgejoBaseUrlParse.js"
+import { createResult, createResultError, resultTryParsingFetchErr } from "#result"
 import {
-  forgejoApplicationTokenSchema,
   type ForgejoApplicationToken,
+  forgejoApplicationTokenSchema,
 } from "../credentials/forgejoApplicationTokenSchema.js"
-import { forgejoPaginationParse, type ForgejoPagination } from "./forgejoPaginationParse.js"
+import type { ForgejoResult } from "../errors/forgejoResult.js"
+import { forgejoBaseUrlParse } from "../hosts/forgejoBaseUrlParse.js"
+import { type ForgejoPagination, forgejoPaginationParse } from "./forgejoPaginationParse.js"
 import {
-  forgejoRestRequestSchema,
   type ForgejoRestRequest,
   type ForgejoRestRequestInput,
+  forgejoRestRequestSchema,
 } from "./forgejoRestRequestSchema.js"
-import type { ForgejoResult } from "../errors/forgejoResult.js"
 
 type ForgejoFetch = (input: string | URL, init?: RequestInit) => Promise<Response>
 

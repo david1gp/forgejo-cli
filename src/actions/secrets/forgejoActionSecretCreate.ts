@@ -5,8 +5,8 @@ import type { ForgejoRestTransport } from "../../http/forgejoRestTransportCreate
 import { forgejoRepositoryPathCreate } from "../../repositories/forgejoRepositoryPathCreate.js"
 import { forgejoRepositoryReferenceParse } from "../../repositories/forgejoRepositoryReferenceParse.js"
 import {
-  forgejoActionSecretCreateOptionsSchema,
   type ForgejoActionSecretCreateOptions,
+  forgejoActionSecretCreateOptionsSchema,
 } from "./forgejoActionSecretCreateOptionsSchema.js"
 
 export async function forgejoActionSecretCreate(

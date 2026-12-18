@@ -4,10 +4,10 @@ import type { ForgejoResult } from "../../errors/forgejoResult.js"
 import type { ForgejoRestTransport } from "../../http/forgejoRestTransportCreate.js"
 import { forgejoPullRequestPathCreate } from "../forgejoPullRequestPathCreate.js"
 import { forgejoPullRequestReferenceResolve } from "../forgejoPullRequestReferenceResolve.js"
-import { forgejoPullRequestFileSchema, type ForgejoPullRequestFile } from "./forgejoPullRequestFileSchema.js"
+import { type ForgejoPullRequestFile, forgejoPullRequestFileSchema } from "./forgejoPullRequestFileSchema.js"
 import {
-  forgejoPullRequestFilesListOptionsSchema,
   type ForgejoPullRequestFilesListOptions,
+  forgejoPullRequestFilesListOptionsSchema,
 } from "./forgejoPullRequestFilesListOptionsSchema.js"
 
 export async function forgejoPullRequestFilesList(

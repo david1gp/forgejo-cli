@@ -1,6 +1,6 @@
 import { createResult, createResultError } from "#result"
-import type { ForgejoResult } from "../errors/forgejoResult.js"
 import { forgejoConfigurationLoad } from "../configuration/forgejoConfigurationLoad.js"
+import type { ForgejoResult } from "../errors/forgejoResult.js"
 import { forgejoHostParse } from "../hosts/forgejoHostParse.js"
 import type { ForgejoHost } from "../hosts/forgejoHostSchema.js"
 

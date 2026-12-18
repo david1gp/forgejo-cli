@@ -1,8 +1,8 @@
 import { createResult, createResultError } from "#result"
 import type { ForgejoResult } from "../errors/forgejoResult.js"
 import type { ForgejoRepositoryIdentifier } from "../repositories/forgejoRepositoryIdentifierSchema.js"
-import { forgejoIssueReferenceParse } from "./forgejoIssueReferenceParse.js"
 import type { ForgejoIssueIdentifier } from "./forgejoIssueIdentifierSchema.js"
+import { forgejoIssueReferenceParse } from "./forgejoIssueReferenceParse.js"
 
 type ForgejoIssueReference = {
   issue: ForgejoIssueIdentifier

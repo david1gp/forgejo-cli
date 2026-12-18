@@ -3,8 +3,8 @@ import { createResult, createResultError } from "#result"
 import type { ForgejoResult } from "../errors/forgejoResult.js"
 import type { ForgejoRestTransport } from "../http/forgejoRestTransportCreate.js"
 import {
-  forgejoRepositoryCloneMetadataSchema,
   type ForgejoRepositoryCloneMetadata,
+  forgejoRepositoryCloneMetadataSchema,
 } from "./forgejoRepositoryCloneMetadataSchema.js"
 import { forgejoRepositoryGet } from "./forgejoRepositoryGet.js"
 

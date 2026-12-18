@@ -1,8 +1,8 @@
 import { expect, test } from "bun:test"
 import { createResult } from "#result"
-import type { ForgejoFetch } from "../src/http/forgejoRestTransportCreate.js"
 import { forgejoCliParse } from "../src/cli/forgejoCliParse.js"
 import { forgejoCliRun } from "../src/cli/forgejoCliRun.js"
+import type { ForgejoFetch } from "../src/http/forgejoRestTransportCreate.js"
 
 const env = { FORGEJO_TOKEN: "test-token" }
 

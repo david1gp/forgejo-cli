@@ -3,7 +3,7 @@ import { createResult, createResultError } from "#result"
 import type { ForgejoResult } from "../errors/forgejoResult.js"
 import type { ForgejoRestTransport } from "../http/forgejoRestTransportCreate.js"
 import { forgejoRepositoryGet } from "../repositories/forgejoRepositoryGet.js"
-import { forgejoWikiCloneMetadataSchema, type ForgejoWikiCloneMetadata } from "./forgejoWikiCloneMetadataSchema.js"
+import { type ForgejoWikiCloneMetadata, forgejoWikiCloneMetadataSchema } from "./forgejoWikiCloneMetadataSchema.js"
 
 function forgejoWikiCloneUrlCreate(value: string | null | undefined): string | null | undefined {
   if (value === null || value === undefined) return value

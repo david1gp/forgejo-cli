@@ -1,5 +1,6 @@
 import { createResult, createResultError } from "#result"
 import { forgejoClientCreate } from "../client/forgejoClientCreate.js"
+import type { ForgejoResult } from "../errors/forgejoResult.js"
 import { forgejoRepositoryContextResolve } from "../repositories/forgejoRepositoryContextResolve.js"
 import { forgejoTagCreate } from "../tags/forgejoTagCreate.js"
 import { forgejoTagDelete } from "../tags/forgejoTagDelete.js"
@@ -9,7 +10,6 @@ import { forgejoCliEditorOpen } from "./forgejoCliEditorOpen.js"
 import type { ForgejoCliInvocation } from "./forgejoCliParse.js"
 import type { ForgejoCliRunOptions } from "./forgejoCliRunOptions.js"
 import { forgejoCliTextRead } from "./forgejoCliTextRead.js"
-import type { ForgejoResult } from "../errors/forgejoResult.js"
 
 type ForgejoCliTagInvocation = Extract<ForgejoCliInvocation, { kind: `tag-${string}` }>
 type ForgejoCliTagOptions = ForgejoCliRunOptions & { env: Record<string, string | undefined> }

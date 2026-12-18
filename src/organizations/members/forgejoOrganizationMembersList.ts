@@ -1,14 +1,14 @@
-import { createResult, createResultError } from "#result"
 import * as a from "valibot"
+import { createResult, createResultError } from "#result"
 import type { ForgejoResult } from "../../errors/forgejoResult.js"
 import type { ForgejoRestTransport } from "../../http/forgejoRestTransportCreate.js"
-import { forgejoUserSchema, type ForgejoUser } from "../../users/forgejoUserSchema.js"
-import {
-  forgejoOrganizationMembersListOptionsSchema,
-  type ForgejoOrganizationMembersListOptions,
-} from "./forgejoOrganizationMembersListOptionsSchema.js"
+import { type ForgejoUser, forgejoUserSchema } from "../../users/forgejoUserSchema.js"
 import { forgejoOrganizationPathCreate } from "../forgejoOrganizationPathCreate.js"
 import { forgejoOrganizationReferenceParse } from "../forgejoOrganizationReferenceParse.js"
+import {
+  type ForgejoOrganizationMembersListOptions,
+  forgejoOrganizationMembersListOptionsSchema,
+} from "./forgejoOrganizationMembersListOptionsSchema.js"
 
 export async function forgejoOrganizationMembersList(
   transport: ForgejoRestTransport,

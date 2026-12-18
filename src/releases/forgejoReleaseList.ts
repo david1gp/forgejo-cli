@@ -4,8 +4,8 @@ import type { ForgejoResult } from "../errors/forgejoResult.js"
 import type { ForgejoRestTransport } from "../http/forgejoRestTransportCreate.js"
 import { forgejoRepositoryPathCreate } from "../repositories/forgejoRepositoryPathCreate.js"
 import { forgejoRepositoryReferenceParse } from "../repositories/forgejoRepositoryReferenceParse.js"
-import { forgejoReleaseListOptionsSchema, type ForgejoReleaseListOptions } from "./forgejoReleaseListOptionsSchema.js"
-import { forgejoReleaseSchema, type ForgejoRelease } from "./forgejoReleaseSchema.js"
+import { type ForgejoReleaseListOptions, forgejoReleaseListOptionsSchema } from "./forgejoReleaseListOptionsSchema.js"
+import { type ForgejoRelease, forgejoReleaseSchema } from "./forgejoReleaseSchema.js"
 
 export async function forgejoReleaseList(
   transport: ForgejoRestTransport,

@@ -3,9 +3,9 @@ import { createResult, createResultError } from "#result"
 import type { ForgejoResult } from "../errors/forgejoResult.js"
 import type { ForgejoRestTransport } from "../http/forgejoRestTransportCreate.js"
 import { forgejoRepositoryReferenceParse } from "../repositories/forgejoRepositoryReferenceParse.js"
-import { forgejoIssueListOptionsSchema, type ForgejoIssueListOptions } from "./forgejoIssueListOptionsSchema.js"
+import { type ForgejoIssueListOptions, forgejoIssueListOptionsSchema } from "./forgejoIssueListOptionsSchema.js"
 import { forgejoIssuePathCreate } from "./forgejoIssuePathCreate.js"
-import { forgejoIssueSchema, type ForgejoIssue } from "./forgejoIssueSchema.js"
+import { type ForgejoIssue, forgejoIssueSchema } from "./forgejoIssueSchema.js"
 
 export async function forgejoIssueList(
   transport: ForgejoRestTransport,

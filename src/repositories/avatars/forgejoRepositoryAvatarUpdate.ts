@@ -2,12 +2,12 @@ import * as a from "valibot"
 import { createResult, createResultError } from "#result"
 import type { ForgejoResult } from "../../errors/forgejoResult.js"
 import type { ForgejoRestTransport } from "../../http/forgejoRestTransportCreate.js"
-import {
-  forgejoRepositoryAvatarUpdateOptionsSchema,
-  type ForgejoRepositoryAvatarUpdateOptions,
-} from "./forgejoRepositoryAvatarUpdateOptionsSchema.js"
 import { forgejoRepositoryPathCreate } from "../forgejoRepositoryPathCreate.js"
 import { forgejoRepositoryReferenceParse } from "../forgejoRepositoryReferenceParse.js"
+import {
+  type ForgejoRepositoryAvatarUpdateOptions,
+  forgejoRepositoryAvatarUpdateOptionsSchema,
+} from "./forgejoRepositoryAvatarUpdateOptionsSchema.js"
 
 export async function forgejoRepositoryAvatarUpdate(
   transport: ForgejoRestTransport,

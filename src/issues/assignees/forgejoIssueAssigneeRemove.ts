@@ -2,13 +2,13 @@ import * as a from "valibot"
 import { createResultError } from "#result"
 import type { ForgejoResult } from "../../errors/forgejoResult.js"
 import type { ForgejoRestTransport } from "../../http/forgejoRestTransportCreate.js"
-import {
-  forgejoIssueAssigneesOptionsSchema,
-  type ForgejoIssueAssigneesOptions,
-} from "./forgejoIssueAssigneesOptionsSchema.js"
-import { forgejoIssueGet } from "../forgejoIssueGet.js"
 import { forgejoIssueEdit } from "../forgejoIssueEdit.js"
+import { forgejoIssueGet } from "../forgejoIssueGet.js"
 import type { ForgejoIssue } from "../forgejoIssueSchema.js"
+import {
+  type ForgejoIssueAssigneesOptions,
+  forgejoIssueAssigneesOptionsSchema,
+} from "./forgejoIssueAssigneesOptionsSchema.js"
 
 export async function forgejoIssueAssigneeRemove(
   transport: ForgejoRestTransport,

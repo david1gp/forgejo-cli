@@ -2,13 +2,13 @@ import * as a from "valibot"
 import { createResult, createResultError } from "#result"
 import type { ForgejoResult } from "../../errors/forgejoResult.js"
 import type { ForgejoRestTransport } from "../../http/forgejoRestTransportCreate.js"
-import {
-  forgejoRepositoryLabelsListOptionsSchema,
-  type ForgejoRepositoryLabelsListOptions,
-} from "./forgejoRepositoryLabelsListOptionsSchema.js"
-import { forgejoRepositoryLabelSchema, type ForgejoRepositoryLabel } from "./forgejoRepositoryLabelSchema.js"
 import { forgejoRepositoryPathCreate } from "../forgejoRepositoryPathCreate.js"
 import { forgejoRepositoryReferenceParse } from "../forgejoRepositoryReferenceParse.js"
+import { type ForgejoRepositoryLabel, forgejoRepositoryLabelSchema } from "./forgejoRepositoryLabelSchema.js"
+import {
+  type ForgejoRepositoryLabelsListOptions,
+  forgejoRepositoryLabelsListOptionsSchema,
+} from "./forgejoRepositoryLabelsListOptionsSchema.js"
 
 export async function forgejoRepositoryLabelsGet(
   transport: ForgejoRestTransport,

@@ -1,8 +1,8 @@
 import * as a from "valibot"
 import { createResult, createResultError } from "#result"
 import type { ForgejoResult } from "../errors/forgejoResult.js"
-import { forgejoIssueReferenceParse } from "./forgejoIssueReferenceParse.js"
 import type { ForgejoIssueIdentifier } from "./forgejoIssueIdentifierSchema.js"
+import { forgejoIssueReferenceParse } from "./forgejoIssueReferenceParse.js"
 
 export function forgejoIssueTargetParse(input: unknown): ForgejoResult<ForgejoIssueIdentifier[]> {
   const op = "forgejoIssueTargetParse"

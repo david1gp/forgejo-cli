@@ -5,12 +5,12 @@ import type { ForgejoRestTransport } from "../../http/forgejoRestTransportCreate
 import { forgejoRepositoryPathCreate } from "../../repositories/forgejoRepositoryPathCreate.js"
 import { forgejoRepositoryReferenceParse } from "../../repositories/forgejoRepositoryReferenceParse.js"
 import {
-  forgejoActionWorkflowDispatchOptionsSchema,
   type ForgejoActionWorkflowDispatchOptions,
+  forgejoActionWorkflowDispatchOptionsSchema,
 } from "./forgejoActionWorkflowDispatchOptionsSchema.js"
 import {
-  forgejoActionWorkflowDispatchRunSchema,
   type ForgejoActionWorkflowDispatchRun,
+  forgejoActionWorkflowDispatchRunSchema,
 } from "./forgejoActionWorkflowDispatchRunSchema.js"
 
 export async function forgejoActionWorkflowDispatch(

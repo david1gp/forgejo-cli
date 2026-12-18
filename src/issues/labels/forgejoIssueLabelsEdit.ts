@@ -3,12 +3,12 @@ import { createResult, createResultError } from "#result"
 import type { ForgejoResult } from "../../errors/forgejoResult.js"
 import type { ForgejoRestTransport } from "../../http/forgejoRestTransportCreate.js"
 import { forgejoRepositoryLabelsGet } from "../../repositories/labels/forgejoRepositoryLabelsGet.js"
-import {
-  forgejoIssueLabelsEditOptionsSchema,
-  type ForgejoIssueLabelsEditOptions,
-} from "./forgejoIssueLabelsEditOptionsSchema.js"
 import { forgejoIssuePathCreate } from "../forgejoIssuePathCreate.js"
 import { forgejoIssueReferenceResolve } from "../forgejoIssueReferenceResolve.js"
+import {
+  type ForgejoIssueLabelsEditOptions,
+  forgejoIssueLabelsEditOptionsSchema,
+} from "./forgejoIssueLabelsEditOptionsSchema.js"
 
 export async function forgejoIssueLabelsEdit(
   transport: ForgejoRestTransport,

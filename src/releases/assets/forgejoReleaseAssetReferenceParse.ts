@@ -2,8 +2,8 @@ import * as a from "valibot"
 import { createResult, createResultError } from "#result"
 import type { ForgejoResult } from "../../errors/forgejoResult.js"
 import {
-  forgejoReleaseAssetReferenceSchema,
   type ForgejoReleaseAssetReference,
+  forgejoReleaseAssetReferenceSchema,
 } from "./forgejoReleaseAssetReferenceSchema.js"
 
 function forgejoReleaseAssetReferenceParse(input: unknown): ForgejoResult<ForgejoReleaseAssetReference> {

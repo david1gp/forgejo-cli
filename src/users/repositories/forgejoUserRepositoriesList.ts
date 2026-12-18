@@ -1,12 +1,12 @@
-import { createResult, createResultError } from "#result"
 import * as a from "valibot"
+import { createResult, createResultError } from "#result"
 import type { ForgejoResult } from "../../errors/forgejoResult.js"
 import type { ForgejoRestTransport } from "../../http/forgejoRestTransportCreate.js"
-import { forgejoRepositorySchema, type ForgejoRepository } from "../../repositories/forgejoRepositorySchema.js"
+import { type ForgejoRepository, forgejoRepositorySchema } from "../../repositories/forgejoRepositorySchema.js"
 import { forgejoUserReferenceParse } from "../forgejoUserReferenceParse.js"
 import {
-  forgejoUserRepositoriesListOptionsSchema,
   type ForgejoUserRepositoriesListOptions,
+  forgejoUserRepositoriesListOptionsSchema,
 } from "./forgejoUserRepositoriesListOptionsSchema.js"
 
 export async function forgejoUserRepositoriesList(

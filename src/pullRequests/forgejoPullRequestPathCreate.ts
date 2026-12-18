@@ -1,5 +1,5 @@
-import { forgejoRepositoryPathCreate } from "../repositories/forgejoRepositoryPathCreate.js"
 import type { ForgejoRepositoryIdentifier } from "../repositories/forgejoRepositoryIdentifierSchema.js"
+import { forgejoRepositoryPathCreate } from "../repositories/forgejoRepositoryPathCreate.js"
 
 function forgejoPullRequestPathCreate(repository: ForgejoRepositoryIdentifier, number?: number): string {
   const path = `${forgejoRepositoryPathCreate(repository)}/pulls`

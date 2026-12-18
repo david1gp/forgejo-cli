@@ -7,8 +7,8 @@ import { forgejoRepositoryReferenceParse } from "./forgejoRepositoryReferencePar
 import { forgejoRepositoryResponseParse } from "./forgejoRepositoryResponseParse.js"
 import type { ForgejoRepository } from "./forgejoRepositorySchema.js"
 import {
-  forgejoRepositoryTransferCreateOptionsSchema,
   type ForgejoRepositoryTransferCreateOptions,
+  forgejoRepositoryTransferCreateOptionsSchema,
 } from "./forgejoRepositoryTransferCreateOptionsSchema.js"
 
 export async function forgejoRepositoryTransferCreate(

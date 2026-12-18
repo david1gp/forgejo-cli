@@ -1,5 +1,5 @@
-import { createResult, createResultError } from "#result"
 import * as a from "valibot"
+import { createResult, createResultError } from "#result"
 import type { ForgejoResult } from "../errors/forgejoResult.js"
 
 const forgejoUserReferenceSchema = a.pipe(a.string(), a.trim(), a.minLength(1))

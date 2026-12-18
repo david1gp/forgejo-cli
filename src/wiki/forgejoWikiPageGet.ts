@@ -4,7 +4,7 @@ import type { ForgejoResult } from "../errors/forgejoResult.js"
 import type { ForgejoRestTransport } from "../http/forgejoRestTransportCreate.js"
 import { forgejoRepositoryPathCreate } from "../repositories/forgejoRepositoryPathCreate.js"
 import { forgejoRepositoryReferenceParse } from "../repositories/forgejoRepositoryReferenceParse.js"
-import { forgejoWikiPageSchema, type ForgejoWikiPage } from "./forgejoWikiPageSchema.js"
+import { type ForgejoWikiPage, forgejoWikiPageSchema } from "./forgejoWikiPageSchema.js"
 
 const forgejoWikiPageNameSchema = a.pipe(a.string(), a.trim(), a.minLength(1))
 

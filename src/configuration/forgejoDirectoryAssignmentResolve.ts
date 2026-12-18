@@ -1,5 +1,5 @@
-import type { ForgejoDirectoryAssignments } from "./forgejoDirectoryAssignmentSchema.js"
 import { forgejoDirectoryAssignmentMatchResolve } from "./forgejoDirectoryAssignmentMatchResolve.js"
+import type { ForgejoDirectoryAssignments } from "./forgejoDirectoryAssignmentSchema.js"
 
 type ForgejoDirectoryAssignmentResolution =
   { organization: string; noOrg?: never } | { noOrg: true; organization?: never }

@@ -4,7 +4,7 @@ import type { ForgejoResult } from "../../errors/forgejoResult.js"
 import type { ForgejoRestTransport } from "../../http/forgejoRestTransportCreate.js"
 import { forgejoRepositoryPathCreate } from "../../repositories/forgejoRepositoryPathCreate.js"
 import { forgejoRepositoryReferenceParse } from "../../repositories/forgejoRepositoryReferenceParse.js"
-import { forgejoActionSecretSchema, type ForgejoActionSecret } from "./forgejoActionSecretSchema.js"
+import { type ForgejoActionSecret, forgejoActionSecretSchema } from "./forgejoActionSecretSchema.js"
 
 export async function forgejoActionSecretList(
   transport: ForgejoRestTransport,

@@ -2,7 +2,7 @@ import * as a from "valibot"
 import { createResult, createResultError } from "#result"
 import type { ForgejoResult } from "../errors/forgejoResult.js"
 import type { ForgejoRestTransport } from "../http/forgejoRestTransportCreate.js"
-import { forgejoVersionSchema, type ForgejoVersion } from "./forgejoVersionSchema.js"
+import { type ForgejoVersion, forgejoVersionSchema } from "./forgejoVersionSchema.js"
 
 export async function forgejoVersionGet(transport: ForgejoRestTransport): Promise<ForgejoResult<ForgejoVersion>> {
   const op = "forgejoVersionGet"

@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test"
+import { createResult } from "#result"
 import { forgejoCliParse } from "../src/cli/forgejoCliParse.js"
 import { forgejoCliRun } from "../src/cli/forgejoCliRun.js"
-import { createResult } from "#result"
 
 test("parses qualified issue identifiers and body sources without moving the repository", () => {
   const parsed = forgejoCliParse(["issue", "view", "forgejo.example.test/owner/repo#7", "comments"], {

@@ -1,7 +1,7 @@
 import type { ForgejoResult } from "../../errors/forgejoResult.js"
 import type { ForgejoRestTransport } from "../../http/forgejoRestTransportCreate.js"
-import { forgejoIssueCommentsGet } from "./forgejoIssueCommentsGet.js"
 import type { ForgejoIssueComment } from "./forgejoIssueCommentSchema.js"
+import { forgejoIssueCommentsGet } from "./forgejoIssueCommentsGet.js"
 
 export function forgejoIssueCommentsList(
   transport: ForgejoRestTransport,

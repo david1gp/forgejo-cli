@@ -1,7 +1,7 @@
 import { createResult } from "#result"
 import type { ForgejoResult } from "../errors/forgejoResult.js"
-import { forgejoConfigurationLoad, type ForgejoConfigurationLoadOptions } from "./forgejoConfigurationLoad.js"
 import type { ForgejoConfigurationDefaults } from "./forgejoConfigurationDefaults.js"
+import { type ForgejoConfigurationLoadOptions, forgejoConfigurationLoad } from "./forgejoConfigurationLoad.js"
 
 type ForgejoConfigurationDefaultsLoadOptions = ForgejoConfigurationLoadOptions
 

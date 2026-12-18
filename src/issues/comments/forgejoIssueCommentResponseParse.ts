@@ -1,7 +1,7 @@
 import * as a from "valibot"
 import { createResult, createResultError } from "#result"
 import type { ForgejoResult } from "../../errors/forgejoResult.js"
-import { forgejoIssueCommentSchema, type ForgejoIssueComment } from "./forgejoIssueCommentSchema.js"
+import { type ForgejoIssueComment, forgejoIssueCommentSchema } from "./forgejoIssueCommentSchema.js"
 
 export function forgejoIssueCommentResponseParse(
   input: unknown,

@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test"
 import { createResult } from "#result"
-import type { ForgejoFetch } from "../src/http/forgejoRestTransportCreate.js"
 import { forgejoCliRun } from "../src/cli/forgejoCliRun.js"
+import type { ForgejoFetch } from "../src/http/forgejoRestTransportCreate.js"
 
 test("maps email hidden and public visibility to hide_email without hide_activity", async () => {
   const bodies: unknown[] = []

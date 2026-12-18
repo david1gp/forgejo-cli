@@ -1,9 +1,9 @@
 import { expect, test } from "bun:test"
 import {
-  forgejoOAuthLoopbackReceiverCreate,
   type ForgejoOAuthLoopbackReceiverResponse,
   type ForgejoOAuthLoopbackReceiverServer,
   type ForgejoOAuthLoopbackReceiverServerCreate,
+  forgejoOAuthLoopbackReceiverCreate,
 } from "../src/index.js"
 
 test("receives one loopback callback, validates state, and does not disclose the code in the browser response", async () => {

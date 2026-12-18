@@ -4,7 +4,7 @@ import type { ForgejoResult } from "../../errors/forgejoResult.js"
 import type { ForgejoRestTransport } from "../../http/forgejoRestTransportCreate.js"
 import { forgejoRepositoryPathCreate } from "../../repositories/forgejoRepositoryPathCreate.js"
 import { forgejoRepositoryReferenceParse } from "../../repositories/forgejoRepositoryReferenceParse.js"
-import { forgejoActionVariableSchema, type ForgejoActionVariable } from "./forgejoActionVariableSchema.js"
+import { type ForgejoActionVariable, forgejoActionVariableSchema } from "./forgejoActionVariableSchema.js"
 
 export async function forgejoActionVariableList(
   transport: ForgejoRestTransport,

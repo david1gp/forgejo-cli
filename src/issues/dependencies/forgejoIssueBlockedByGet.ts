@@ -5,7 +5,7 @@ import type { ForgejoRestTransport } from "../../http/forgejoRestTransportCreate
 import { forgejoIssuePathCreate } from "../forgejoIssuePathCreate.js"
 import { forgejoIssueReferenceResolve } from "../forgejoIssueReferenceResolve.js"
 import { forgejoIssueResponseParse } from "../forgejoIssueResponseParse.js"
-import { forgejoIssueSchema, type ForgejoIssue } from "../forgejoIssueSchema.js"
+import { type ForgejoIssue, forgejoIssueSchema } from "../forgejoIssueSchema.js"
 
 export async function forgejoIssueBlockedByGet(
   transport: ForgejoRestTransport,

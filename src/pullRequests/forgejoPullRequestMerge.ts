@@ -2,11 +2,11 @@ import * as a from "valibot"
 import { createResultError } from "#result"
 import type { ForgejoResult } from "../errors/forgejoResult.js"
 import type { ForgejoRestTransport } from "../http/forgejoRestTransportCreate.js"
-import {
-  forgejoPullRequestMergeOptionsSchema,
-  type ForgejoPullRequestMergeOptions,
-} from "./forgejoPullRequestMergeOptionsSchema.js"
 import { forgejoPullRequestGet } from "./forgejoPullRequestGet.js"
+import {
+  type ForgejoPullRequestMergeOptions,
+  forgejoPullRequestMergeOptionsSchema,
+} from "./forgejoPullRequestMergeOptionsSchema.js"
 import { forgejoPullRequestPathCreate } from "./forgejoPullRequestPathCreate.js"
 import { forgejoPullRequestReferenceResolve } from "./forgejoPullRequestReferenceResolve.js"
 import { forgejoPullRequestResponseParse } from "./forgejoPullRequestResponseParse.js"
