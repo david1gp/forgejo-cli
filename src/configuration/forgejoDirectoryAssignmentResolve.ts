@@ -2,8 +2,7 @@ import type { ForgejoDirectoryAssignments } from "./forgejoDirectoryAssignmentSc
 import { forgejoDirectoryAssignmentMatchResolve } from "./forgejoDirectoryAssignmentMatchResolve.js"
 
 type ForgejoDirectoryAssignmentResolution =
-  | { organization: string; noOrg?: never }
-  | { noOrg: true; organization?: never }
+  { organization: string; noOrg?: never } | { noOrg: true; organization?: never }
 
 type ForgejoDirectoryAssignmentResolveOptions = {
   assignments?: ForgejoDirectoryAssignments

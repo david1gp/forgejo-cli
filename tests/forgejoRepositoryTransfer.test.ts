@@ -87,8 +87,12 @@ test("repository transfer operations reject invalid inputs before using transpor
     false,
   )
   expect(
-    (await forgejoRepositoryTransferCreate(transport.data, "contentoren/demos", { newOwner: "example-org", teamIds: [0] }))
-      .success,
+    (
+      await forgejoRepositoryTransferCreate(transport.data, "contentoren/demos", {
+        newOwner: "example-org",
+        teamIds: [0],
+      })
+    ).success,
   ).toBe(false)
   expect((await forgejoRepositoryTransferAccept(transport.data, "")).success).toBe(false)
   expect(requests).toBe(0)
