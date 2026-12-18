@@ -3,10 +3,10 @@ import type { ForgejoResult } from "../../errors/forgejoResult.js"
 import type { ForgejoRestTransport } from "../../http/forgejoRestTransportCreate.js"
 import { forgejoRepositoryPathCreate } from "../../repositories/forgejoRepositoryPathCreate.js"
 import { forgejoRepositoryReferenceParse } from "../../repositories/forgejoRepositoryReferenceParse.js"
-import { forgejoReleaseAssetReferenceParse } from "./forgejoReleaseAssetReferenceParse.js"
-import { forgejoReleaseAssetResolve } from "./forgejoReleaseAssetResolve.js"
 import { forgejoReleaseGet } from "../forgejoReleaseGet.js"
 import { forgejoReleaseIdResolve } from "../forgejoReleaseIdResolve.js"
+import { forgejoReleaseAssetReferenceParse } from "./forgejoReleaseAssetReferenceParse.js"
+import { forgejoReleaseAssetResolve } from "./forgejoReleaseAssetResolve.js"
 
 export type ForgejoReleaseAssetRawData = Uint8Array
 

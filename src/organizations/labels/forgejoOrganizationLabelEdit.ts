@@ -1,15 +1,15 @@
-import { createResultError } from "#result"
 import * as a from "valibot"
+import { createResultError } from "#result"
 import type { ForgejoResult } from "../../errors/forgejoResult.js"
 import type { ForgejoRestTransport } from "../../http/forgejoRestTransportCreate.js"
-import {
-  forgejoOrganizationLabelEditOptionsSchema,
-  type ForgejoOrganizationLabelEditOptions,
-} from "./forgejoOrganizationLabelEditOptionsSchema.js"
-import { forgejoOrganizationLabelIdResolve } from "./forgejoOrganizationLabelIdResolve.js"
-import { forgejoOrganizationLabelSchema, type ForgejoOrganizationLabel } from "./forgejoOrganizationLabelSchema.js"
 import { forgejoOrganizationPathCreate } from "../forgejoOrganizationPathCreate.js"
 import { forgejoOrganizationReferenceParse } from "../forgejoOrganizationReferenceParse.js"
+import {
+  type ForgejoOrganizationLabelEditOptions,
+  forgejoOrganizationLabelEditOptionsSchema,
+} from "./forgejoOrganizationLabelEditOptionsSchema.js"
+import { forgejoOrganizationLabelIdResolve } from "./forgejoOrganizationLabelIdResolve.js"
+import { type ForgejoOrganizationLabel, forgejoOrganizationLabelSchema } from "./forgejoOrganizationLabelSchema.js"
 
 export async function forgejoOrganizationLabelEdit(
   transport: ForgejoRestTransport,

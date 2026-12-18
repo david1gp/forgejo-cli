@@ -1,11 +1,11 @@
 import { createResult, createResultError } from "#result"
 import type { ForgejoResult } from "../errors/forgejoResult.js"
-import { forgejoEnvironmentFileResolve } from "./forgejoEnvironmentFileResolve.js"
 import {
-  forgejoEnvironmentDefaultsResolve,
   type ForgejoEnvironmentDefaults,
   type ForgejoEnvironmentDefaultsResolveOptions,
+  forgejoEnvironmentDefaultsResolve,
 } from "./forgejoEnvironmentDefaults.js"
+import { forgejoEnvironmentFileResolve } from "./forgejoEnvironmentFileResolve.js"
 
 type ForgejoEnvironmentDefaultsLoadOptions = ForgejoEnvironmentDefaultsResolveOptions
 

@@ -1,12 +1,12 @@
-import { createResultError } from "#result"
 import * as a from "valibot"
+import { createResultError } from "#result"
 import type { ForgejoResult } from "../../errors/forgejoResult.js"
 import type { ForgejoRestTransport } from "../../http/forgejoRestTransportCreate.js"
 import { forgejoUserReferenceParse } from "../forgejoUserReferenceParse.js"
-import { forgejoUserSshKeySchema, type ForgejoUserSshKey } from "../sshKeys/forgejoUserSshKeySchema.js"
+import { type ForgejoUserSshKey, forgejoUserSshKeySchema } from "../sshKeys/forgejoUserSshKeySchema.js"
 import {
-  forgejoAdminUserSshKeyUploadOptionsSchema,
   type ForgejoAdminUserSshKeyUploadOptions,
+  forgejoAdminUserSshKeyUploadOptionsSchema,
 } from "./forgejoAdminUserSshKeyUploadOptionsSchema.js"
 
 export async function forgejoAdminUserSshKeyUpload(

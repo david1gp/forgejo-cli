@@ -2,9 +2,9 @@ import * as a from "valibot"
 import { createResultError } from "#result"
 import type { ForgejoResult } from "../../errors/forgejoResult.js"
 import type { ForgejoRestTransport } from "../../http/forgejoRestTransportCreate.js"
-import { forgejoIssueCommentResponseParse } from "./forgejoIssueCommentResponseParse.js"
 import { forgejoIssuePathCreate } from "../forgejoIssuePathCreate.js"
 import { forgejoIssueReferenceResolve } from "../forgejoIssueReferenceResolve.js"
+import { forgejoIssueCommentResponseParse } from "./forgejoIssueCommentResponseParse.js"
 import type { ForgejoIssueComment } from "./forgejoIssueCommentSchema.js"
 
 export async function forgejoIssueCommentGet(

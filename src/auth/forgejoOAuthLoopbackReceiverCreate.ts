@@ -1,5 +1,5 @@
-import { createServer } from "node:http"
 import { timingSafeEqual } from "node:crypto"
+import { createServer } from "node:http"
 import * as a from "valibot"
 import { createResult, createResultError } from "#result"
 import type { ForgejoResult } from "../errors/forgejoResult.js"
@@ -308,7 +308,6 @@ async function forgejoOAuthLoopbackReceiverCreate(
 }
 
 export {
-  forgejoOAuthLoopbackReceiverCreate,
   type ForgejoOAuthLoopbackReceiver,
   type ForgejoOAuthLoopbackReceiverCreateOptions,
   type ForgejoOAuthLoopbackReceiverRequest,
@@ -316,4 +315,5 @@ export {
   type ForgejoOAuthLoopbackReceiverServer,
   type ForgejoOAuthLoopbackReceiverServerAddress,
   type ForgejoOAuthLoopbackReceiverServerCreate,
+  forgejoOAuthLoopbackReceiverCreate,
 }

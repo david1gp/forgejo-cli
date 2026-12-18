@@ -2,13 +2,13 @@ import * as a from "valibot"
 import { createResult, createResultError } from "#result"
 import type { ForgejoResult } from "../../errors/forgejoResult.js"
 import type { ForgejoRestTransport } from "../../http/forgejoRestTransportCreate.js"
-import {
-  forgejoIssueCommentsListOptionsSchema,
-  type ForgejoIssueCommentsListOptions,
-} from "./forgejoIssueCommentsListOptionsSchema.js"
-import { forgejoIssueCommentSchema, type ForgejoIssueComment } from "./forgejoIssueCommentSchema.js"
 import { forgejoIssuePathCreate } from "../forgejoIssuePathCreate.js"
 import { forgejoIssueReferenceResolve } from "../forgejoIssueReferenceResolve.js"
+import { type ForgejoIssueComment, forgejoIssueCommentSchema } from "./forgejoIssueCommentSchema.js"
+import {
+  type ForgejoIssueCommentsListOptions,
+  forgejoIssueCommentsListOptionsSchema,
+} from "./forgejoIssueCommentsListOptionsSchema.js"
 
 export async function forgejoIssueCommentsGet(
   transport: ForgejoRestTransport,

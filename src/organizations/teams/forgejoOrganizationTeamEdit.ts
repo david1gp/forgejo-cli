@@ -1,13 +1,13 @@
-import { createResultError } from "#result"
 import * as a from "valibot"
+import { createResultError } from "#result"
 import type { ForgejoResult } from "../../errors/forgejoResult.js"
 import type { ForgejoRestTransport } from "../../http/forgejoRestTransportCreate.js"
 import {
-  forgejoOrganizationTeamEditOptionsSchema,
   type ForgejoOrganizationTeamEditOptions,
+  forgejoOrganizationTeamEditOptionsSchema,
 } from "./forgejoOrganizationTeamEditOptionsSchema.js"
 import { forgejoOrganizationTeamIdResolve } from "./forgejoOrganizationTeamIdResolve.js"
-import { forgejoOrganizationTeamSchema, type ForgejoOrganizationTeam } from "./forgejoOrganizationTeamSchema.js"
+import { type ForgejoOrganizationTeam, forgejoOrganizationTeamSchema } from "./forgejoOrganizationTeamSchema.js"
 
 export async function forgejoOrganizationTeamEdit(
   transport: ForgejoRestTransport,

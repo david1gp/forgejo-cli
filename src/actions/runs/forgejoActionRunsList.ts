@@ -5,10 +5,10 @@ import type { ForgejoRestTransport } from "../../http/forgejoRestTransportCreate
 import { forgejoRepositoryPathCreate } from "../../repositories/forgejoRepositoryPathCreate.js"
 import { forgejoRepositoryReferenceParse } from "../../repositories/forgejoRepositoryReferenceParse.js"
 import {
-  forgejoActionRunsListOptionsSchema,
   type ForgejoActionRunsListOptions,
+  forgejoActionRunsListOptionsSchema,
 } from "./forgejoActionRunsListOptionsSchema.js"
-import { forgejoActionRunsResponseSchema, type ForgejoActionRunsResponse } from "./forgejoActionRunsResponseSchema.js"
+import { type ForgejoActionRunsResponse, forgejoActionRunsResponseSchema } from "./forgejoActionRunsResponseSchema.js"
 
 export async function forgejoActionRunsList(
   transport: ForgejoRestTransport,

@@ -4,10 +4,10 @@ import type { ForgejoResult } from "../../errors/forgejoResult.js"
 import type { ForgejoRestTransport } from "../../http/forgejoRestTransportCreate.js"
 import { forgejoPullRequestPathCreate } from "../forgejoPullRequestPathCreate.js"
 import { forgejoPullRequestReferenceResolve } from "../forgejoPullRequestReferenceResolve.js"
-import { forgejoPullRequestCommitSchema, type ForgejoPullRequestCommit } from "./forgejoPullRequestCommitSchema.js"
+import { type ForgejoPullRequestCommit, forgejoPullRequestCommitSchema } from "./forgejoPullRequestCommitSchema.js"
 import {
-  forgejoPullRequestCommitsListOptionsSchema,
   type ForgejoPullRequestCommitsListOptions,
+  forgejoPullRequestCommitsListOptionsSchema,
 } from "./forgejoPullRequestCommitsListOptionsSchema.js"
 
 export async function forgejoPullRequestCommitsList(

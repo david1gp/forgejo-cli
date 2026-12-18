@@ -5,8 +5,8 @@ import type { ForgejoRestTransport } from "../http/forgejoRestTransportCreate.js
 import { forgejoIssueCommentCreate } from "../issues/comments/forgejoIssueCommentCreate.js"
 import { forgejoIssueStateEdit } from "../issues/forgejoIssueStateEdit.js"
 import { forgejoPullRequestIssueReferenceResolve } from "./forgejoPullRequestIssueReferenceResolve.js"
-import type { ForgejoPullRequest } from "./forgejoPullRequestSchema.js"
 import { forgejoPullRequestResponseParse } from "./forgejoPullRequestResponseParse.js"
+import type { ForgejoPullRequest } from "./forgejoPullRequestSchema.js"
 
 export async function forgejoPullRequestClose(
   transport: ForgejoRestTransport,

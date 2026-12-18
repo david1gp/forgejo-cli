@@ -3,8 +3,8 @@ import { mkdtemp, readFile, rm } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import type {
-  ForgejoOAuthLoopbackReceiverCreateOptions,
   ForgejoOAuthLoopbackReceiver,
+  ForgejoOAuthLoopbackReceiverCreateOptions,
   ForgejoResult,
 } from "../src/index.js"
 import { forgejoCliRun } from "../src/index.js"

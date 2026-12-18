@@ -1,8 +1,8 @@
-import { createResult, createResultError } from "#result"
 import * as a from "valibot"
+import { createResult, createResultError } from "#result"
 import type { ForgejoResult } from "../../errors/forgejoResult.js"
 import type { ForgejoRestTransport } from "../../http/forgejoRestTransportCreate.js"
-import { forgejoUserEmailSchema, type ForgejoUserEmail } from "./forgejoUserEmailSchema.js"
+import { type ForgejoUserEmail, forgejoUserEmailSchema } from "./forgejoUserEmailSchema.js"
 
 export async function forgejoUserEmailsList(
   transport: ForgejoRestTransport,

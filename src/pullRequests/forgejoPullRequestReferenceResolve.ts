@@ -2,13 +2,13 @@ import * as a from "valibot"
 import { createResult, createResultError } from "#result"
 import type { ForgejoResult } from "../errors/forgejoResult.js"
 import type { ForgejoRestTransport } from "../http/forgejoRestTransportCreate.js"
+import type { ForgejoRepositoryIdentifier } from "../repositories/forgejoRepositoryIdentifierSchema.js"
 import { forgejoRepositoryPathCreate } from "../repositories/forgejoRepositoryPathCreate.js"
 import { forgejoRepositoryReferenceParse } from "../repositories/forgejoRepositoryReferenceParse.js"
-import type { ForgejoRepositoryIdentifier } from "../repositories/forgejoRepositoryIdentifierSchema.js"
 import { forgejoPullRequestIdentifierParse } from "./forgejoPullRequestIdentifierParse.js"
 import {
-  forgejoPullRequestIdentifierSchema,
   type ForgejoPullRequestIdentifier,
+  forgejoPullRequestIdentifierSchema,
 } from "./forgejoPullRequestIdentifierSchema.js"
 
 type ForgejoPullRequestReference = {

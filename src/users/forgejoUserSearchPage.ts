@@ -1,10 +1,10 @@
-import { createResult, createResultError } from "#result"
 import * as a from "valibot"
+import { createResult, createResultError } from "#result"
 import type { ForgejoResult } from "../errors/forgejoResult.js"
 import type { ForgejoPagination } from "../http/forgejoPaginationParse.js"
 import type { ForgejoRestTransport } from "../http/forgejoRestTransportCreate.js"
-import { forgejoUserSearchOptionsSchema, type ForgejoUserSearchOptions } from "./forgejoUserSearchOptionsSchema.js"
-import { forgejoUserSchema, type ForgejoUser } from "./forgejoUserSchema.js"
+import { type ForgejoUser, forgejoUserSchema } from "./forgejoUserSchema.js"
+import { type ForgejoUserSearchOptions, forgejoUserSearchOptionsSchema } from "./forgejoUserSearchOptionsSchema.js"
 
 export async function forgejoUserSearchPage(
   transport: ForgejoRestTransport,

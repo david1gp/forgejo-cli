@@ -1,11 +1,11 @@
 import * as a from "valibot"
 import { createResult, createResultError } from "#result"
-import type { ForgejoResult } from "../errors/forgejoResult.js"
+import { type ForgejoOAuthToken, forgejoOAuthTokenSchema } from "../auth/forgejoOAuthTokenSchema.js"
 import { forgejoConfigurationLoad } from "../configuration/forgejoConfigurationLoad.js"
 import { forgejoConfigurationSave } from "../configuration/forgejoConfigurationSave.js"
 import type { ForgejoConfiguration } from "../configuration/forgejoConfigurationSchema.js"
+import type { ForgejoResult } from "../errors/forgejoResult.js"
 import { forgejoHostParse } from "../hosts/forgejoHostParse.js"
-import { forgejoOAuthTokenSchema, type ForgejoOAuthToken } from "../auth/forgejoOAuthTokenSchema.js"
 
 type ForgejoCredentialsOAuthStoreOptions = {
   configurationPath?: string

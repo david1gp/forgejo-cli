@@ -4,7 +4,7 @@ import type { ForgejoResult } from "../../errors/forgejoResult.js"
 import type { ForgejoRestTransport } from "../../http/forgejoRestTransportCreate.js"
 import { forgejoRepositoryPathCreate } from "../../repositories/forgejoRepositoryPathCreate.js"
 import { forgejoRepositoryReferenceParse } from "../../repositories/forgejoRepositoryReferenceParse.js"
-import { forgejoActionRunSchema, type ForgejoActionRun } from "./forgejoActionRunSchema.js"
+import { type ForgejoActionRun, forgejoActionRunSchema } from "./forgejoActionRunSchema.js"
 
 const forgejoActionRunIdSchema = a.pipe(a.number(), a.integer(), a.minValue(1))
 

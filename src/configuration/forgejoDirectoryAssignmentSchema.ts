@@ -5,5 +5,5 @@ const forgejoDirectoryAssignmentSchema = a.union([a.pipe(a.string(), a.trim(), a
 type ForgejoDirectoryAssignment = a.InferOutput<typeof forgejoDirectoryAssignmentSchema>
 type ForgejoDirectoryAssignments = Record<string, ForgejoDirectoryAssignment>
 
-export { forgejoDirectoryAssignmentSchema }
 export type { ForgejoDirectoryAssignment, ForgejoDirectoryAssignments }
+export { forgejoDirectoryAssignmentSchema }

@@ -1,8 +1,8 @@
 import * as a from "valibot"
 import { createResult, createResultError } from "#result"
-import type { ForgejoResult } from "../errors/forgejoResult.js"
 import { forgejoConfigurationLoad } from "../configuration/forgejoConfigurationLoad.js"
 import type { ForgejoConfiguration } from "../configuration/forgejoConfigurationSchema.js"
+import type { ForgejoResult } from "../errors/forgejoResult.js"
 import { forgejoBaseUrlParse } from "../hosts/forgejoBaseUrlParse.js"
 import { forgejoHostParse } from "../hosts/forgejoHostParse.js"
 

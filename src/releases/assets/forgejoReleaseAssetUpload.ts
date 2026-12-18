@@ -6,12 +6,12 @@ import { forgejoRepositoryPathCreate } from "../../repositories/forgejoRepositor
 import { forgejoRepositoryReferenceParse } from "../../repositories/forgejoRepositoryReferenceParse.js"
 import { forgejoReleaseGet } from "../forgejoReleaseGet.js"
 import { forgejoReleaseIdResolve } from "../forgejoReleaseIdResolve.js"
-import {
-  forgejoReleaseAssetUploadOptionsSchema,
-  type ForgejoReleaseAssetUploadOptions,
-} from "./forgejoReleaseAssetUploadOptionsSchema.js"
 import { forgejoReleaseAssetResponseParse } from "./forgejoReleaseAssetResponseParse.js"
 import type { ForgejoReleaseAsset } from "./forgejoReleaseAssetSchema.js"
+import {
+  type ForgejoReleaseAssetUploadOptions,
+  forgejoReleaseAssetUploadOptionsSchema,
+} from "./forgejoReleaseAssetUploadOptionsSchema.js"
 
 export async function forgejoReleaseAssetUpload(
   transport: ForgejoRestTransport,

@@ -4,10 +4,10 @@ import type { ForgejoResult } from "../../errors/forgejoResult.js"
 import type { ForgejoRestTransport } from "../../http/forgejoRestTransportCreate.js"
 import { forgejoPullRequestPathCreate } from "../forgejoPullRequestPathCreate.js"
 import { forgejoPullRequestReferenceResolve } from "../forgejoPullRequestReferenceResolve.js"
-import { forgejoPullRequestReviewSchema, type ForgejoPullRequestReview } from "./forgejoPullRequestReviewSchema.js"
+import { type ForgejoPullRequestReview, forgejoPullRequestReviewSchema } from "./forgejoPullRequestReviewSchema.js"
 import {
-  forgejoPullRequestReviewsListOptionsSchema,
   type ForgejoPullRequestReviewsListOptions,
+  forgejoPullRequestReviewsListOptionsSchema,
 } from "./forgejoPullRequestReviewsListOptionsSchema.js"
 
 export async function forgejoPullRequestReviewsList(

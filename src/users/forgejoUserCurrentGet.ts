@@ -1,8 +1,8 @@
-import { createResultError } from "#result"
 import * as a from "valibot"
+import { createResultError } from "#result"
 import type { ForgejoResult } from "../errors/forgejoResult.js"
 import type { ForgejoRestTransport } from "../http/forgejoRestTransportCreate.js"
-import { forgejoUserSchema, type ForgejoUser } from "./forgejoUserSchema.js"
+import { type ForgejoUser, forgejoUserSchema } from "./forgejoUserSchema.js"
 
 export async function forgejoUserCurrentGet(transport: ForgejoRestTransport): Promise<ForgejoResult<ForgejoUser>> {
   const op = "forgejoUserCurrentGet"

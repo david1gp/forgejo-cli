@@ -3,7 +3,7 @@ import { createResult, createResultError } from "#result"
 import type { ForgejoResult } from "../errors/forgejoResult.js"
 import { forgejoBaseUrlParse } from "../hosts/forgejoBaseUrlParse.js"
 import type { ForgejoFetch } from "../http/forgejoRestTransportCreate.js"
-import { forgejoOAuthTokenSchema, type ForgejoOAuthToken } from "./forgejoOAuthTokenSchema.js"
+import { type ForgejoOAuthToken, forgejoOAuthTokenSchema } from "./forgejoOAuthTokenSchema.js"
 
 type ForgejoOAuthAuthorizationCodePkceExchangeOptions = {
   baseUrl: unknown

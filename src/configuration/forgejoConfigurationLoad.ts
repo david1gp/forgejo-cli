@@ -3,8 +3,8 @@ import { createResult, createResultError } from "#result"
 import type { ForgejoResult } from "../errors/forgejoResult.js"
 import { forgejoConfigurationParse } from "./forgejoConfigurationParse.js"
 import {
-  forgejoConfigurationPathResolve,
   type ForgejoConfigurationPathResolveOptions,
+  forgejoConfigurationPathResolve,
 } from "./forgejoConfigurationPathResolve.js"
 import type { ForgejoConfiguration } from "./forgejoConfigurationSchema.js"
 

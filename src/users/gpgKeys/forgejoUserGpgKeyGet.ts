@@ -1,8 +1,8 @@
-import { createResultError } from "#result"
 import * as a from "valibot"
+import { createResultError } from "#result"
 import type { ForgejoResult } from "../../errors/forgejoResult.js"
 import type { ForgejoRestTransport } from "../../http/forgejoRestTransportCreate.js"
-import { forgejoUserGpgKeySchema, type ForgejoUserGpgKey } from "./forgejoUserGpgKeySchema.js"
+import { type ForgejoUserGpgKey, forgejoUserGpgKeySchema } from "./forgejoUserGpgKeySchema.js"
 
 export async function forgejoUserGpgKeyGet(
   transport: ForgejoRestTransport,

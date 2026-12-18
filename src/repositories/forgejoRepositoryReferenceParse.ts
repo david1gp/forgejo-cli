@@ -1,11 +1,11 @@
 import * as a from "valibot"
 import { createResult, createResultError } from "#result"
 import type { ForgejoResult } from "../errors/forgejoResult.js"
+import { forgejoRepositoryIdentifierParse } from "./forgejoRepositoryIdentifierParse.js"
 import {
   type ForgejoRepositoryIdentifier,
   forgejoRepositoryIdentifierSchema,
 } from "./forgejoRepositoryIdentifierSchema.js"
-import { forgejoRepositoryIdentifierParse } from "./forgejoRepositoryIdentifierParse.js"
 
 export function forgejoRepositoryReferenceParse(input: unknown): ForgejoResult<ForgejoRepositoryIdentifier> {
   const op = "forgejoRepositoryReferenceParse"

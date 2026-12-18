@@ -4,7 +4,7 @@ import type { ForgejoResult } from "../../errors/forgejoResult.js"
 import type { ForgejoRestTransport } from "../../http/forgejoRestTransportCreate.js"
 import { forgejoRepositoryReferenceParse } from "../../repositories/forgejoRepositoryReferenceParse.js"
 import { forgejoIssuePathCreate } from "../forgejoIssuePathCreate.js"
-import { forgejoIssueTemplateSchema, type ForgejoIssueTemplate } from "./forgejoIssueTemplateSchema.js"
+import { type ForgejoIssueTemplate, forgejoIssueTemplateSchema } from "./forgejoIssueTemplateSchema.js"
 
 export async function forgejoIssueTemplatesGet(
   transport: ForgejoRestTransport,

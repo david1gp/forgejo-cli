@@ -1,17 +1,17 @@
 import { createResult, createResultError } from "#result"
-import { forgejoEnvironmentDefaultsResolve } from "../configuration/forgejoEnvironmentDefaults.js"
-import type { ForgejoResult } from "../errors/forgejoResult.js"
 import { forgejoConfigurationLoad } from "../configuration/forgejoConfigurationLoad.js"
 import type { ForgejoConfiguration } from "../configuration/forgejoConfigurationSchema.js"
+import { forgejoEnvironmentDefaultsResolve } from "../configuration/forgejoEnvironmentDefaults.js"
 import { forgejoCredentialsResolve } from "../credentials/forgejoCredentialsResolve.js"
+import type { ForgejoResult } from "../errors/forgejoResult.js"
 import { forgejoBaseUrlParse } from "../hosts/forgejoBaseUrlParse.js"
 import type { ForgejoBaseUrl } from "../hosts/forgejoBaseUrlSchema.js"
 import { forgejoHostParse } from "../hosts/forgejoHostParse.js"
 import type { ForgejoHost } from "../hosts/forgejoHostSchema.js"
 import {
-  forgejoRestTransportCreate,
   type ForgejoFetch,
   type ForgejoRestTransport,
+  forgejoRestTransportCreate,
 } from "../http/forgejoRestTransportCreate.js"
 
 type ForgejoClient = {

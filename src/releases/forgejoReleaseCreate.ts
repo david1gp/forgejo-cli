@@ -5,8 +5,8 @@ import type { ForgejoRestTransport } from "../http/forgejoRestTransportCreate.js
 import { forgejoRepositoryPathCreate } from "../repositories/forgejoRepositoryPathCreate.js"
 import { forgejoRepositoryReferenceParse } from "../repositories/forgejoRepositoryReferenceParse.js"
 import {
-  forgejoReleaseCreateOptionsSchema,
   type ForgejoReleaseCreateOptions,
+  forgejoReleaseCreateOptionsSchema,
 } from "./forgejoReleaseCreateOptionsSchema.js"
 import { forgejoReleaseResponseParse } from "./forgejoReleaseResponseParse.js"
 import type { ForgejoRelease } from "./forgejoReleaseSchema.js"

@@ -1,32 +1,32 @@
 import { createResult, createResultError } from "#result"
-import type { ForgejoResult } from "../errors/forgejoResult.js"
 import { forgejoClientCreate } from "../client/forgejoClientCreate.js"
+import type { ForgejoResult } from "../errors/forgejoResult.js"
 import { forgejoIssueAssigneeAdd } from "../issues/assignees/forgejoIssueAssigneeAdd.js"
 import { forgejoIssueAssigneeRemove } from "../issues/assignees/forgejoIssueAssigneeRemove.js"
-import { forgejoIssueBlockedByAdd } from "../issues/dependencies/forgejoIssueBlockedByAdd.js"
-import { forgejoIssueBlockedByList } from "../issues/dependencies/forgejoIssueBlockedByList.js"
-import { forgejoIssueBlockedByRemove } from "../issues/dependencies/forgejoIssueBlockedByRemove.js"
 import { forgejoIssueCommentCreate } from "../issues/comments/forgejoIssueCommentCreate.js"
 import { forgejoIssueCommentEdit } from "../issues/comments/forgejoIssueCommentEdit.js"
 import { forgejoIssueCommentGet } from "../issues/comments/forgejoIssueCommentGet.js"
 import { forgejoIssueCommentsGet } from "../issues/comments/forgejoIssueCommentsGet.js"
-import { forgejoIssueCreate } from "../issues/forgejoIssueCreate.js"
+import { forgejoIssueBlockedByAdd } from "../issues/dependencies/forgejoIssueBlockedByAdd.js"
+import { forgejoIssueBlockedByList } from "../issues/dependencies/forgejoIssueBlockedByList.js"
+import { forgejoIssueBlockedByRemove } from "../issues/dependencies/forgejoIssueBlockedByRemove.js"
 import { forgejoIssueDependencyAdd } from "../issues/dependencies/forgejoIssueDependencyAdd.js"
 import { forgejoIssueDependencyList } from "../issues/dependencies/forgejoIssueDependencyList.js"
 import { forgejoIssueDependencyRemove } from "../issues/dependencies/forgejoIssueDependencyRemove.js"
+import { forgejoIssueCreate } from "../issues/forgejoIssueCreate.js"
 import { forgejoIssueEdit } from "../issues/forgejoIssueEdit.js"
 import { forgejoIssueGet } from "../issues/forgejoIssueGet.js"
-import { forgejoIssueLabelsEdit } from "../issues/labels/forgejoIssueLabelsEdit.js"
-import { forgejoIssueSearch } from "../issues/forgejoIssueSearch.js"
-import { forgejoIssueTemplatesGet } from "../issues/templates/forgejoIssueTemplatesGet.js"
 import { forgejoIssueReferenceParse } from "../issues/forgejoIssueReferenceParse.js"
+import { forgejoIssueSearch } from "../issues/forgejoIssueSearch.js"
+import { forgejoIssueLabelsEdit } from "../issues/labels/forgejoIssueLabelsEdit.js"
+import { forgejoIssueTemplatesGet } from "../issues/templates/forgejoIssueTemplatesGet.js"
 import { forgejoRepositoryContextResolve } from "../repositories/forgejoRepositoryContextResolve.js"
 import { forgejoRepositoryGet } from "../repositories/forgejoRepositoryGet.js"
 import { forgejoCliBrowserOpen } from "./forgejoCliBrowserOpen.js"
 import { forgejoCliEditorOpen } from "./forgejoCliEditorOpen.js"
 import type { ForgejoCliInvocation } from "./forgejoCliParse.js"
-import { forgejoCliTextRead } from "./forgejoCliTextRead.js"
 import type { ForgejoCliRunOptions } from "./forgejoCliRunOptions.js"
+import { forgejoCliTextRead } from "./forgejoCliTextRead.js"
 
 type ForgejoCliIssueInvocation = Extract<ForgejoCliInvocation, { kind: `issue-${string}` }>
 type ForgejoCliIssueRunOptions = ForgejoCliRunOptions & { env: Record<string, string | undefined> }
@@ -285,6 +285,7 @@ export async function forgejoCliIssueRun(
         values.push(...result.data)
         if (!invocation.all || result.data.length < invocation.limit) break
         page += 1
+      // biome-ignore lint/correctness/noConstantCondition: loop exits via break or return on the last page
       } while (true)
       if (invocation.json) return forgejoCliIssueJson(values, invocation, options)
       return forgejoCliIssueValueWrite(values, invocation, options)

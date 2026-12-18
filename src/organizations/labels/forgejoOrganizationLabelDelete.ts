@@ -1,9 +1,9 @@
 import { createResult, createResultError } from "#result"
 import type { ForgejoResult } from "../../errors/forgejoResult.js"
 import type { ForgejoRestTransport } from "../../http/forgejoRestTransportCreate.js"
-import { forgejoOrganizationLabelIdResolve } from "./forgejoOrganizationLabelIdResolve.js"
 import { forgejoOrganizationPathCreate } from "../forgejoOrganizationPathCreate.js"
 import { forgejoOrganizationReferenceParse } from "../forgejoOrganizationReferenceParse.js"
+import { forgejoOrganizationLabelIdResolve } from "./forgejoOrganizationLabelIdResolve.js"
 
 export async function forgejoOrganizationLabelDelete(
   transport: ForgejoRestTransport,

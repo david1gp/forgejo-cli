@@ -4,7 +4,7 @@ import type { ForgejoResult } from "../errors/forgejoResult.js"
 import type { ForgejoRestTransport } from "../http/forgejoRestTransportCreate.js"
 import { forgejoRepositoryPathCreate } from "../repositories/forgejoRepositoryPathCreate.js"
 import { forgejoRepositoryReferenceParse } from "../repositories/forgejoRepositoryReferenceParse.js"
-import { forgejoTagCreateOptionsSchema, type ForgejoTagCreateOptions } from "./forgejoTagCreateOptionsSchema.js"
+import { type ForgejoTagCreateOptions, forgejoTagCreateOptionsSchema } from "./forgejoTagCreateOptionsSchema.js"
 import { forgejoTagResponseParse } from "./forgejoTagResponseParse.js"
 import type { ForgejoTag } from "./forgejoTagSchema.js"
 

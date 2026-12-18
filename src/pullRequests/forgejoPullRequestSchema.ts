@@ -1,6 +1,6 @@
 import * as a from "valibot"
-import { forgejoRepositoryIdentifierSchema } from "../repositories/forgejoRepositoryIdentifierSchema.js"
 import { forgejoIssueUserSchema } from "../issues/forgejoIssueUserSchema.js"
+import { forgejoRepositoryIdentifierSchema } from "../repositories/forgejoRepositoryIdentifierSchema.js"
 
 const forgejoPullRequestSchema = a.looseObject({
   id: a.optional(a.nullable(a.number())),

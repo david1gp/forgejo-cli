@@ -1,10 +1,10 @@
 import * as a from "valibot"
 import { createResult, createResultError } from "#result"
-import type { ForgejoResult } from "../errors/forgejoResult.js"
-import { forgejoHostParse } from "../hosts/forgejoHostParse.js"
-import { forgejoApplicationTokenSchema, type ForgejoApplicationToken } from "./forgejoApplicationTokenSchema.js"
 import { forgejoConfigurationLoad } from "../configuration/forgejoConfigurationLoad.js"
 import type { ForgejoConfiguration } from "../configuration/forgejoConfigurationSchema.js"
+import type { ForgejoResult } from "../errors/forgejoResult.js"
+import { forgejoHostParse } from "../hosts/forgejoHostParse.js"
+import { type ForgejoApplicationToken, forgejoApplicationTokenSchema } from "./forgejoApplicationTokenSchema.js"
 
 type ForgejoCredentialsResolveOptions = {
   token?: unknown

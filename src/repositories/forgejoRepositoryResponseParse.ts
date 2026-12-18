@@ -1,7 +1,7 @@
 import * as a from "valibot"
 import { createResult, createResultError } from "#result"
 import type { ForgejoResult } from "../errors/forgejoResult.js"
-import { forgejoRepositorySchema, type ForgejoRepository } from "./forgejoRepositorySchema.js"
+import { type ForgejoRepository, forgejoRepositorySchema } from "./forgejoRepositorySchema.js"
 
 export function forgejoRepositoryResponseParse(
   input: unknown,

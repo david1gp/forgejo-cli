@@ -1,7 +1,7 @@
 import * as a from "valibot"
 import { createResult, createResultError } from "#result"
 import type { ForgejoResult } from "../errors/forgejoResult.js"
-import { forgejoReleaseReferenceSchema, type ForgejoReleaseReference } from "./forgejoReleaseReferenceSchema.js"
+import { type ForgejoReleaseReference, forgejoReleaseReferenceSchema } from "./forgejoReleaseReferenceSchema.js"
 
 function forgejoReleaseReferenceParse(input: unknown): ForgejoResult<ForgejoReleaseReference> {
   const op = "forgejoReleaseReferenceParse"

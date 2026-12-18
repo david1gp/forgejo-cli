@@ -1,9 +1,9 @@
+import { isAbsolute } from "node:path"
 import * as a from "valibot"
-import { forgejoHostSchema } from "../hosts/forgejoHostSchema.js"
 import { forgejoApplicationTokenSchema } from "../credentials/forgejoApplicationTokenSchema.js"
 import { forgejoOAuthCredentialSchema } from "../credentials/forgejoOAuthCredentialSchema.js"
+import { forgejoHostSchema } from "../hosts/forgejoHostSchema.js"
 import { forgejoDirectoryAssignmentSchema } from "./forgejoDirectoryAssignmentSchema.js"
-import { isAbsolute } from "node:path"
 
 const forgejoConfigurationDefaultStringSchema = a.pipe(a.string(), a.trim(), a.minLength(1))
 const forgejoConfigurationAbsolutePathSchema = a.pipe(

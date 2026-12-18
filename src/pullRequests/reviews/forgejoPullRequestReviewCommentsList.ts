@@ -5,8 +5,8 @@ import type { ForgejoRestTransport } from "../../http/forgejoRestTransportCreate
 import { forgejoPullRequestPathCreate } from "../forgejoPullRequestPathCreate.js"
 import { forgejoPullRequestReferenceResolve } from "../forgejoPullRequestReferenceResolve.js"
 import {
-  forgejoPullRequestReviewCommentSchema,
   type ForgejoPullRequestReviewComment,
+  forgejoPullRequestReviewCommentSchema,
 } from "./forgejoPullRequestReviewCommentSchema.js"
 
 export async function forgejoPullRequestReviewCommentsList(

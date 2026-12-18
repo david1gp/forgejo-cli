@@ -4,10 +4,10 @@ import type { ForgejoResult } from "../../errors/forgejoResult.js"
 import type { ForgejoRestTransport } from "../../http/forgejoRestTransportCreate.js"
 import { forgejoRepositoryPathCreate } from "../forgejoRepositoryPathCreate.js"
 import { forgejoRepositoryReferenceParse } from "../forgejoRepositoryReferenceParse.js"
-import { forgejoRepositoryCommitSchema, type ForgejoRepositoryCommit } from "./forgejoRepositoryCommitSchema.js"
+import { type ForgejoRepositoryCommit, forgejoRepositoryCommitSchema } from "./forgejoRepositoryCommitSchema.js"
 import {
-  forgejoRepositoryCommitsListOptionsSchema,
   type ForgejoRepositoryCommitsListOptions,
+  forgejoRepositoryCommitsListOptionsSchema,
 } from "./forgejoRepositoryCommitsListOptionsSchema.js"
 
 export async function forgejoRepositoryCommitsList(

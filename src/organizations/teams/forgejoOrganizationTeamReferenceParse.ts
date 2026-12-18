@@ -1,5 +1,5 @@
-import { createResult, createResultError } from "#result"
 import * as a from "valibot"
+import { createResult, createResultError } from "#result"
 import type { ForgejoResult } from "../../errors/forgejoResult.js"
 
 const forgejoOrganizationTeamReferenceSchema = a.pipe(a.number(), a.integer(), a.minValue(1))

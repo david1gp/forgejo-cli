@@ -2,7 +2,7 @@ import * as a from "valibot"
 import { createResult, createResultError } from "#result"
 import type { ForgejoResult } from "../errors/forgejoResult.js"
 import { forgejoConfigurationLoad } from "./forgejoConfigurationLoad.js"
-import { forgejoConfigurationSave, type ForgejoConfigurationSaveOptions } from "./forgejoConfigurationSave.js"
+import { type ForgejoConfigurationSaveOptions, forgejoConfigurationSave } from "./forgejoConfigurationSave.js"
 import type { ForgejoConfiguration } from "./forgejoConfigurationSchema.js"
 
 const forgejoConfigurationDefaultKeys = ["default_host", "ssh_base", "default_org", "default_remote"] as const
@@ -31,5 +31,4 @@ export async function forgejoConfigurationDefaultsUpdate(
   return createResult(saved.data)
 }
 
-export type { ForgejoConfigurationDefaultKey }
-export type { ForgejoConfigurationDefaultsUpdateOptions }
+export type { ForgejoConfigurationDefaultKey, ForgejoConfigurationDefaultsUpdateOptions }

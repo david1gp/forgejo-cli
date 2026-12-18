@@ -3,8 +3,8 @@ import type { ForgejoResult } from "../../errors/forgejoResult.js"
 import type { ForgejoRestTransport } from "../../http/forgejoRestTransportCreate.js"
 import { forgejoRepositoryPathCreate } from "../../repositories/forgejoRepositoryPathCreate.js"
 import { forgejoRepositoryReferenceParse } from "../../repositories/forgejoRepositoryReferenceParse.js"
-import { forgejoReleaseAssetResolve } from "./forgejoReleaseAssetResolve.js"
 import { forgejoReleaseIdResolve } from "../forgejoReleaseIdResolve.js"
+import { forgejoReleaseAssetResolve } from "./forgejoReleaseAssetResolve.js"
 
 export async function forgejoReleaseAssetDelete(
   transport: ForgejoRestTransport,

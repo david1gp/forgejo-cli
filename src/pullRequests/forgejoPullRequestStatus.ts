@@ -6,7 +6,7 @@ import { forgejoRepositoryPathCreate } from "../repositories/forgejoRepositoryPa
 import { forgejoPullRequestPathCreate } from "./forgejoPullRequestPathCreate.js"
 import { forgejoPullRequestReferenceResolve } from "./forgejoPullRequestReferenceResolve.js"
 import { forgejoPullRequestResponseParse } from "./forgejoPullRequestResponseParse.js"
-import { forgejoPullRequestStatusSchema, type ForgejoPullRequestStatus } from "./forgejoPullRequestStatusSchema.js"
+import { type ForgejoPullRequestStatus, forgejoPullRequestStatusSchema } from "./forgejoPullRequestStatusSchema.js"
 
 export async function forgejoPullRequestStatus(
   transport: ForgejoRestTransport,

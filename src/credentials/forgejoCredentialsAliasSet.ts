@@ -1,8 +1,8 @@
 import { createResult, createResultError } from "#result"
-import type { ForgejoResult } from "../errors/forgejoResult.js"
 import { forgejoConfigurationLoad } from "../configuration/forgejoConfigurationLoad.js"
 import { forgejoConfigurationSave } from "../configuration/forgejoConfigurationSave.js"
 import type { ForgejoConfiguration } from "../configuration/forgejoConfigurationSchema.js"
+import type { ForgejoResult } from "../errors/forgejoResult.js"
 import { forgejoHostParse } from "../hosts/forgejoHostParse.js"
 
 type ForgejoCredentialsAliasSetOptions = {

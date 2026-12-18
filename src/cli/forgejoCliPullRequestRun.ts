@@ -1,46 +1,46 @@
 import { createResult, createResultError } from "#result"
-import type { ForgejoResult } from "../errors/forgejoResult.js"
 import { forgejoClientCreate } from "../client/forgejoClientCreate.js"
 import { forgejoDefaultsResolve } from "../configuration/forgejoDefaultsResolve.js"
-import { forgejoPullRequestAssigneeAdd } from "../pullRequests/forgejoPullRequestAssigneeAdd.js"
-import { forgejoPullRequestAssigneeRemove } from "../pullRequests/forgejoPullRequestAssigneeRemove.js"
-import { forgejoPullRequestBlockedByAdd } from "../pullRequests/dependencies/forgejoPullRequestBlockedByAdd.js"
-import { forgejoPullRequestBlockedByList } from "../pullRequests/dependencies/forgejoPullRequestBlockedByList.js"
-import { forgejoPullRequestBlockedByRemove } from "../pullRequests/dependencies/forgejoPullRequestBlockedByRemove.js"
+import type { ForgejoResult } from "../errors/forgejoResult.js"
+import { forgejoIssueReferenceParse } from "../issues/forgejoIssueReferenceParse.js"
 import { forgejoPullRequestCommentCreate } from "../pullRequests/comments/forgejoPullRequestCommentCreate.js"
 import { forgejoPullRequestCommentEdit } from "../pullRequests/comments/forgejoPullRequestCommentEdit.js"
 import { forgejoPullRequestCommentsGet } from "../pullRequests/comments/forgejoPullRequestCommentsGet.js"
-import { forgejoPullRequestClose } from "../pullRequests/forgejoPullRequestClose.js"
-import { forgejoPullRequestCreate } from "../pullRequests/forgejoPullRequestCreate.js"
 import { forgejoPullRequestCommitsList } from "../pullRequests/commits/forgejoPullRequestCommitsList.js"
+import { forgejoPullRequestBlockedByAdd } from "../pullRequests/dependencies/forgejoPullRequestBlockedByAdd.js"
+import { forgejoPullRequestBlockedByList } from "../pullRequests/dependencies/forgejoPullRequestBlockedByList.js"
+import { forgejoPullRequestBlockedByRemove } from "../pullRequests/dependencies/forgejoPullRequestBlockedByRemove.js"
 import { forgejoPullRequestDependenciesGet } from "../pullRequests/dependencies/forgejoPullRequestDependenciesGet.js"
 import { forgejoPullRequestDependencyAdd } from "../pullRequests/dependencies/forgejoPullRequestDependencyAdd.js"
 import { forgejoPullRequestDependencyRemove } from "../pullRequests/dependencies/forgejoPullRequestDependencyRemove.js"
+import { forgejoPullRequestFilesList } from "../pullRequests/files/forgejoPullRequestFilesList.js"
+import { forgejoPullRequestAssigneeAdd } from "../pullRequests/forgejoPullRequestAssigneeAdd.js"
+import { forgejoPullRequestAssigneeRemove } from "../pullRequests/forgejoPullRequestAssigneeRemove.js"
+import { forgejoPullRequestClose } from "../pullRequests/forgejoPullRequestClose.js"
+import { forgejoPullRequestCreate } from "../pullRequests/forgejoPullRequestCreate.js"
 import { forgejoPullRequestDiffGet } from "../pullRequests/forgejoPullRequestDiffGet.js"
 import { forgejoPullRequestEdit } from "../pullRequests/forgejoPullRequestEdit.js"
-import { forgejoPullRequestFilesList } from "../pullRequests/files/forgejoPullRequestFilesList.js"
 import { forgejoPullRequestGet } from "../pullRequests/forgejoPullRequestGet.js"
+import { forgejoPullRequestIdentifierParse } from "../pullRequests/forgejoPullRequestIdentifierParse.js"
 import { forgejoPullRequestIssueReferenceResolve } from "../pullRequests/forgejoPullRequestIssueReferenceResolve.js"
 import { forgejoPullRequestLabelsEdit } from "../pullRequests/forgejoPullRequestLabelsEdit.js"
 import { forgejoPullRequestMerge } from "../pullRequests/forgejoPullRequestMerge.js"
+import { forgejoPullRequestReferenceResolve } from "../pullRequests/forgejoPullRequestReferenceResolve.js"
+import { forgejoPullRequestSearch } from "../pullRequests/forgejoPullRequestSearch.js"
+import { forgejoPullRequestStatus } from "../pullRequests/forgejoPullRequestStatus.js"
 import { forgejoPullRequestReviewCommentsList } from "../pullRequests/reviews/forgejoPullRequestReviewCommentsList.js"
 import { forgejoPullRequestReviewsList } from "../pullRequests/reviews/forgejoPullRequestReviewsList.js"
-import { forgejoPullRequestSearch } from "../pullRequests/forgejoPullRequestSearch.js"
-import { forgejoPullRequestReferenceResolve } from "../pullRequests/forgejoPullRequestReferenceResolve.js"
-import { forgejoPullRequestStatus } from "../pullRequests/forgejoPullRequestStatus.js"
-import { forgejoPullRequestIdentifierParse } from "../pullRequests/forgejoPullRequestIdentifierParse.js"
 import { forgejoRepositoryCloneMetadataGet } from "../repositories/forgejoRepositoryCloneMetadataGet.js"
 import { forgejoRepositoryContextResolve } from "../repositories/forgejoRepositoryContextResolve.js"
 import { forgejoRepositoryGet } from "../repositories/forgejoRepositoryGet.js"
 import { forgejoSshUrlApplyBase } from "../urls/forgejoSshUrlApplyBase.js"
-import { forgejoIssueReferenceParse } from "../issues/forgejoIssueReferenceParse.js"
 import { forgejoCliBrowserOpen } from "./forgejoCliBrowserOpen.js"
 import { forgejoCliEditorOpen } from "./forgejoCliEditorOpen.js"
 import type { ForgejoCliInvocation } from "./forgejoCliParse.js"
-import { forgejoCliTextRead } from "./forgejoCliTextRead.js"
 import type { ForgejoCliRunOptions } from "./forgejoCliRunOptions.js"
 import { forgejoCliSshCommandCreate } from "./forgejoCliSshCommandCreate.js"
 import { forgejoCliSshResolve } from "./forgejoCliSshResolve.js"
+import { forgejoCliTextRead } from "./forgejoCliTextRead.js"
 
 type ForgejoCliPullRequestInvocation = Extract<ForgejoCliInvocation, { kind: `pr-${string}` }>
 type ForgejoCliPullRequestRunOptions = ForgejoCliRunOptions & { env: Record<string, string | undefined> }
@@ -402,6 +402,7 @@ export async function forgejoCliPullRequestRun(
       values.push(...result.data)
       if (!invocation.all || result.data.length < invocation.limit) break
       page += 1
+    // biome-ignore lint/correctness/noConstantCondition: loop exits via break or return on the last page
     } while (true)
     return forgejoCliPullRequestValueWrite(values, invocation, options)
   }
@@ -484,6 +485,7 @@ export async function forgejoCliPullRequestRun(
         return forgejoCliPullRequestWrite(`${lines.join("\n")}\n`, options)
       }
       await (options.sleep ?? ((milliseconds) => new Promise((resolve) => setTimeout(resolve, milliseconds))))(5000)
+    // biome-ignore lint/correctness/noConstantCondition: loop exits via return once the PR status is final
     } while (true)
   }
 
