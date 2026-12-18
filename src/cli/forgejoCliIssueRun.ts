@@ -285,7 +285,7 @@ export async function forgejoCliIssueRun(
         values.push(...result.data)
         if (!invocation.all || result.data.length < invocation.limit) break
         page += 1
-      // biome-ignore lint/correctness/noConstantCondition: loop exits via break or return on the last page
+        // biome-ignore lint/correctness/noConstantCondition: loop exits via break or return on the last page
       } while (true)
       if (invocation.json) return forgejoCliIssueJson(values, invocation, options)
       return forgejoCliIssueValueWrite(values, invocation, options)

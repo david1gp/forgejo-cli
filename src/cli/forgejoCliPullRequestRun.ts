@@ -402,7 +402,7 @@ export async function forgejoCliPullRequestRun(
       values.push(...result.data)
       if (!invocation.all || result.data.length < invocation.limit) break
       page += 1
-    // biome-ignore lint/correctness/noConstantCondition: loop exits via break or return on the last page
+      // biome-ignore lint/correctness/noConstantCondition: loop exits via break or return on the last page
     } while (true)
     return forgejoCliPullRequestValueWrite(values, invocation, options)
   }
@@ -485,7 +485,7 @@ export async function forgejoCliPullRequestRun(
         return forgejoCliPullRequestWrite(`${lines.join("\n")}\n`, options)
       }
       await (options.sleep ?? ((milliseconds) => new Promise((resolve) => setTimeout(resolve, milliseconds))))(5000)
-    // biome-ignore lint/correctness/noConstantCondition: loop exits via return once the PR status is final
+      // biome-ignore lint/correctness/noConstantCondition: loop exits via return once the PR status is final
     } while (true)
   }
 
