@@ -223,6 +223,7 @@ bun install
 bun run dev             # run the fo scaffold from source
 bun run format          # format source, tests, and configuration
 bun run format:check
+bun run lint            # bun lint
 bun run type-check
 bun run test
 bun run build           # emit dist/ with JavaScript and declarations
