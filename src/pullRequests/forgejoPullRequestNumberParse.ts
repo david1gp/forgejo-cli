@@ -6,12 +6,10 @@ import { type ForgejoPullRequestNumber } from "./forgejoPullRequestNumberSchema.
 const forgejoPullRequestNumberInputSchema = a.pipe(
   a.string(),
   a.regex(/^\^?\d+$/),
-  a.transform(
-    (input): ForgejoPullRequestNumber => ({
-      number: Number(input.replace(/^\^/, "")),
-      parent: input.startsWith("^"),
-    }),
-  ),
+  a.transform((input): ForgejoPullRequestNumber => ({
+    number: Number(input.replace(/^\^/, "")),
+    parent: input.startsWith("^"),
+  })),
   a.check(
     (input: ForgejoPullRequestNumber) => Number.isSafeInteger(input.number),
     "Pull request number must be a safe integer",

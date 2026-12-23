@@ -479,10 +479,7 @@ export {
 export { forgejoPullRequestPathCreate } from "./pullRequests/forgejoPullRequestPathCreate.js"
 export { forgejoPullRequestReferenceResolve } from "./pullRequests/forgejoPullRequestReferenceResolve.js"
 export { forgejoPullRequestResponseParse } from "./pullRequests/forgejoPullRequestResponseParse.js"
-export {
-  type ForgejoPullRequest,
-  forgejoPullRequestSchema,
-} from "./pullRequests/forgejoPullRequestSchema.js"
+export { type ForgejoPullRequest, forgejoPullRequestSchema } from "./pullRequests/forgejoPullRequestSchema.js"
 export { forgejoPullRequestSearch } from "./pullRequests/forgejoPullRequestSearch.js"
 export { forgejoPullRequestStateEdit } from "./pullRequests/forgejoPullRequestStateEdit.js"
 export { forgejoPullRequestStatus } from "./pullRequests/forgejoPullRequestStatus.js"
@@ -523,10 +520,7 @@ export {
   forgejoReleaseAssetReferenceSchema,
 } from "./releases/assets/forgejoReleaseAssetReferenceSchema.js"
 export { forgejoReleaseAssetResponseParse } from "./releases/assets/forgejoReleaseAssetResponseParse.js"
-export {
-  type ForgejoReleaseAsset,
-  forgejoReleaseAssetSchema,
-} from "./releases/assets/forgejoReleaseAssetSchema.js"
+export { type ForgejoReleaseAsset, forgejoReleaseAssetSchema } from "./releases/assets/forgejoReleaseAssetSchema.js"
 export { forgejoReleaseAssetUpload } from "./releases/assets/forgejoReleaseAssetUpload.js"
 export {
   type ForgejoReleaseAssetUploadOptions,
@@ -620,10 +614,7 @@ export { forgejoRepositoryPathCreate } from "./repositories/forgejoRepositoryPat
 export { forgejoRepositoryReadmeGet } from "./repositories/forgejoRepositoryReadmeGet.js"
 export { forgejoRepositoryReferenceParse } from "./repositories/forgejoRepositoryReferenceParse.js"
 export { forgejoRepositoryResponseParse } from "./repositories/forgejoRepositoryResponseParse.js"
-export {
-  type ForgejoRepository,
-  forgejoRepositorySchema,
-} from "./repositories/forgejoRepositorySchema.js"
+export { type ForgejoRepository, forgejoRepositorySchema } from "./repositories/forgejoRepositorySchema.js"
 export { forgejoRepositoryTransferAccept } from "./repositories/forgejoRepositoryTransferAccept.js"
 export { forgejoRepositoryTransferCreate } from "./repositories/forgejoRepositoryTransferCreate.js"
 export {
@@ -664,17 +655,11 @@ export { forgejoRepositoryUnwatch } from "./repositories/watching/forgejoReposit
 export { forgejoRepositoryWatch } from "./repositories/watching/forgejoRepositoryWatch.js"
 export { forgejoRepositoryWatchStatusGet } from "./repositories/watching/forgejoRepositoryWatchStatusGet.js"
 export { forgejoTagCreate } from "./tags/forgejoTagCreate.js"
-export {
-  type ForgejoTagCreateOptions,
-  forgejoTagCreateOptionsSchema,
-} from "./tags/forgejoTagCreateOptionsSchema.js"
+export { type ForgejoTagCreateOptions, forgejoTagCreateOptionsSchema } from "./tags/forgejoTagCreateOptionsSchema.js"
 export { forgejoTagDelete } from "./tags/forgejoTagDelete.js"
 export { forgejoTagGet } from "./tags/forgejoTagGet.js"
 export { forgejoTagList } from "./tags/forgejoTagList.js"
-export {
-  type ForgejoTagListOptions,
-  forgejoTagListOptionsSchema,
-} from "./tags/forgejoTagListOptionsSchema.js"
+export { type ForgejoTagListOptions, forgejoTagListOptionsSchema } from "./tags/forgejoTagListOptionsSchema.js"
 export { forgejoTagResponseParse } from "./tags/forgejoTagResponseParse.js"
 export { type ForgejoTag, forgejoTagSchema } from "./tags/forgejoTagSchema.js"
 export { forgejoUserActivityList } from "./users/activity/forgejoUserActivityList.js"
@@ -772,10 +757,7 @@ export { forgejoUserTokenDelete } from "./users/tokens/forgejoUserTokenDelete.js
 export { type ForgejoUserToken, forgejoUserTokenSchema } from "./users/tokens/forgejoUserTokenSchema.js"
 export { forgejoUserTokensList } from "./users/tokens/forgejoUserTokensList.js"
 export { forgejoWikiCloneMetadataGet } from "./wiki/forgejoWikiCloneMetadataGet.js"
-export {
-  type ForgejoWikiCloneMetadata,
-  forgejoWikiCloneMetadataSchema,
-} from "./wiki/forgejoWikiCloneMetadataSchema.js"
+export { type ForgejoWikiCloneMetadata, forgejoWikiCloneMetadataSchema } from "./wiki/forgejoWikiCloneMetadataSchema.js"
 export { forgejoWikiContentsGet } from "./wiki/forgejoWikiContentsGet.js"
 export { forgejoWikiPageGet } from "./wiki/forgejoWikiPageGet.js"
 export { forgejoWikiPageList } from "./wiki/forgejoWikiPageList.js"
