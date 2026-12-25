@@ -38,6 +38,7 @@ import { forgejoCliBrowserOpen } from "./forgejoCliBrowserOpen.js"
 import { forgejoCliEditorOpen } from "./forgejoCliEditorOpen.js"
 import type { ForgejoCliInvocation } from "./forgejoCliParse.js"
 import type { ForgejoCliRunOptions } from "./forgejoCliRunOptions.js"
+import { forgejoGitCredentialConfigArgsGet } from "../credentials/forgejoGitCredentialConfigArgsGet.js"
 import { forgejoCliSshCommandCreate } from "./forgejoCliSshCommandCreate.js"
 import { forgejoCliSshResolve } from "./forgejoCliSshResolve.js"
 import { forgejoCliTextRead } from "./forgejoCliTextRead.js"
@@ -510,7 +511,12 @@ export async function forgejoCliPullRequestRun(
     const selectedUrl = ssh ? metadata.data.sshUrl : metadata.data.cloneUrl
     if (!selectedUrl) return createResultError("forgejoCliPullRequestRun", "Forgejo did not return a clone URL")
     const url = ssh ? forgejoSshUrlApplyBase(selectedUrl, defaults.data.sshBase) : selectedUrl
+    const credentialArgs = ssh
+      ? createResult<string[]>([])
+      : await forgejoGitCredentialConfigArgsGet(url, { env: options.env })
+    if (!credentialArgs.success) return createResultError("forgejoCliPullRequestRun", credentialArgs.errorMessage)
     const fetchArgs = [
+      ...credentialArgs.data,
       "fetch",
       ...(ssh && invocation.identityFile
         ? ["-c", `core.sshCommand=${forgejoCliSshCommandCreate(invocation.identityFile)}`]

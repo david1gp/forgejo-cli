@@ -36,6 +36,7 @@ type ForgejoCliInvocation =
   | { kind: "auth-logout"; host?: string; cwd?: string; style: ForgejoCliStyle }
   | { kind: "auth-use-ssh"; host?: string; cwd?: string; useSsh: boolean; style: ForgejoCliStyle }
   | { kind: "auth-list"; cwd?: string; style: ForgejoCliStyle }
+  | { kind: "auth-git-credential"; action: "get" | "store" | "erase"; cwd?: string; style: ForgejoCliStyle }
   | ({
       kind: "repo-create"
       name: string
@@ -1113,6 +1114,7 @@ function forgejoCliAuthParse(
   if (subcommand === "login") return forgejoCliAuthLoginParse(subcommandArgs, host, cwd, style)
   if (subcommand === "logout") return forgejoCliAuthLogoutParse(subcommandArgs, host, cwd, style)
   if (subcommand === "use-ssh") return forgejoCliAuthSshParse(subcommandArgs, host, cwd, style)
+  if (subcommand === "git-credential") return forgejoCliAuthGitCredentialParse(subcommandArgs, cwd, style)
   if (subcommand === "list") {
     if (subcommandArgs.includes("--help") || subcommandArgs.includes("-h"))
       return createResult({ kind: "help", path: ["auth", "list"] })
@@ -1177,6 +1179,20 @@ function forgejoCliAuthLogoutParse(
   if (host !== undefined && args.length > 0)
     return forgejoCliArgumentError("Specify the host with --host or as an argument, not both")
   return createResult({ kind: "auth-logout", host: host ?? args[0], cwd, style })
+}
+
+function forgejoCliAuthGitCredentialParse(
+  args: readonly string[],
+  cwd: string | undefined,
+  style: ForgejoCliStyle,
+): ForgejoResult<ForgejoCliInvocation> {
+  const [action, ...rest] = args
+  if (action === undefined || action === "--help" || action === "-h")
+    return createResult({ kind: "help", path: ["auth", "git-credential"] })
+  if (rest.length > 0) return forgejoCliArgumentError("auth git-credential accepts exactly one action")
+  if (action !== "get" && action !== "store" && action !== "erase")
+    return forgejoCliArgumentError(`Unknown git-credential action '${action}'`)
+  return createResult({ kind: "auth-git-credential", action, cwd, style })
 }
 
 function forgejoCliAuthSshParse(

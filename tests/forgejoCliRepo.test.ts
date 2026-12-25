@@ -596,6 +596,63 @@ test("uses persisted ssh_base for repository creation and clone remotes", async 
   ])
 })
 
+test("adds host-scoped Git credential config to HTTPS clones only when fo holds a credential for that host", async () => {
+  const directory = await mkdtemp(join(tmpdir(), "forgejo-cli-clone-credential-"))
+  temporaryDirectories.push(directory)
+  const configurationPath = join(directory, "config.json")
+  await forgejoConfigurationSave(
+    { hosts: { "forgejo.example.test": "stored-clone-token" } },
+    { path: configurationPath },
+  )
+  const fetch: ForgejoFetch = async () =>
+    new Response(
+      JSON.stringify({
+        full_name: "owner/demo",
+        name: "demo",
+        clone_url: "https://forgejo.example.test/owner/demo.git",
+        ssh_url: "ssh://git@forgejo.example.test:2222/owner/demo.git",
+      }),
+      { status: 200 },
+    )
+  const commands: string[][] = []
+  const execute = async (input: ForgejoProcessCommand) => {
+    commands.push([...input.args])
+    return createResult("")
+  }
+  const cloneUrl = "https://forgejo.example.test/owner/demo.git"
+  const helper = "credential.https://forgejo.example.test.helper"
+
+  const withCredential = await forgejoCliRun(
+    ["--host", "https://forgejo.example.test", "repo", "clone", "--no-ssh", "owner/demo", "/tmp/demo"],
+    { env: { FORGEJO_CONFIG_FILE: configurationPath }, fetch, execute, outputWrite: outputCapture().outputWrite },
+  )
+  expect(withCredential.success).toBe(true)
+  expect(commands.at(-1)).toEqual([
+    "clone",
+    "-c",
+    `${helper}=`,
+    "-c",
+    `${helper}=!fo auth git-credential`,
+    cloneUrl,
+    "/tmp/demo",
+  ])
+  expect(commands.flat().join(" ")).not.toContain("stored-clone-token")
+
+  const anonymous = await forgejoCliRun(
+    ["--host", "https://forgejo.example.test", "repo", "clone", "--no-ssh", "owner/demo", "/tmp/demo"],
+    { env: { FORGEJO_TOKEN: "generic-token" }, fetch, execute, outputWrite: outputCapture().outputWrite },
+  )
+  expect(anonymous.success).toBe(true)
+  expect(commands.at(-1)).toEqual(["clone", cloneUrl, "/tmp/demo"])
+
+  const ssh = await forgejoCliRun(
+    ["--host", "https://forgejo.example.test", "repo", "clone", "--ssh", "owner/demo", "/tmp/demo"],
+    { env: { FORGEJO_CONFIG_FILE: configurationPath }, fetch, execute, outputWrite: outputCapture().outputWrite },
+  )
+  expect(ssh.success).toBe(true)
+  expect(commands.at(-1)).toEqual(["clone", "ssh://git@forgejo.example.test:2222/owner/demo.git", "/tmp/demo"])
+})
+
 test("resolves SSH clone URLs from FJ_SSH_BASE, persisted ssh_base, then the server URL", async () => {
   const directory = await mkdtemp(join(tmpdir(), "forgejo-cli-ssh-"))
   temporaryDirectories.push(directory)

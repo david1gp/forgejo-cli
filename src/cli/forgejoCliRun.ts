@@ -31,6 +31,7 @@ import {
   forgejoResolvedConfigurationResolve,
 } from "../configuration/forgejoResolvedConfigurationResolve.js"
 import { forgejoCredentialsDefaultSshSet } from "../credentials/forgejoCredentialsDefaultSshSet.js"
+import { forgejoGitCredentialConfigArgsGet } from "../credentials/forgejoGitCredentialConfigArgsGet.js"
 import { forgejoCredentialsList } from "../credentials/forgejoCredentialsList.js"
 import { forgejoCredentialsLogout } from "../credentials/forgejoCredentialsLogout.js"
 import { forgejoCredentialsOAuthStore } from "../credentials/forgejoCredentialsOAuthStore.js"
@@ -66,6 +67,7 @@ import { forgejoWikiContentsGet } from "../wiki/forgejoWikiContentsGet.js"
 import { forgejoWikiPageGet } from "../wiki/forgejoWikiPageGet.js"
 import { forgejoCliAvatarFileRead } from "./forgejoCliAvatarFileRead.js"
 import { forgejoCliBrowserOpen } from "./forgejoCliBrowserOpen.js"
+import { forgejoCliGitCredentialRun } from "./forgejoCliGitCredentialRun.js"
 import { forgejoCliCompletionGenerate } from "./forgejoCliCompletionGenerate.js"
 import { forgejoCliEditorOpen } from "./forgejoCliEditorOpen.js"
 import { forgejoCliHelpRender } from "./forgejoCliHelpRender.js"
@@ -671,7 +673,13 @@ async function forgejoCliRepositoryRun(
       })
       if (!added.success) return createResultError("forgejoCliRun", added.errorMessage)
       if (invocation.push) {
-        const pushed = await execute({ command: "git", args: ["push", localRemote, "HEAD"], cwd: invocation.cwd })
+        const credentialArgs = await forgejoGitCredentialConfigArgsGet(url, { env: options.env })
+        if (!credentialArgs.success) return createResultError("forgejoCliRun", credentialArgs.errorMessage)
+        const pushed = await execute({
+          command: "git",
+          args: [...credentialArgs.data, "push", localRemote, "HEAD"],
+          cwd: invocation.cwd,
+        })
         if (!pushed.success) return createResultError("forgejoCliRun", pushed.errorMessage)
       }
     }
@@ -758,11 +766,14 @@ async function forgejoCliRepositoryRun(
     const url = useSsh ? forgejoSshUrlApplyBase(selectedUrl, defaults.data.sshBase) : selectedUrl
     const cloneName = metadata.data.name ?? repository.name
     const destination = invocation.path ?? `./${cloneName}`
+    const credentialArgs = await forgejoGitCredentialConfigArgsGet(url, { env: options.env })
+    if (!credentialArgs.success) return createResultError("forgejoCliRun", credentialArgs.errorMessage)
     const args = [
       "clone",
       ...(invocation.identityFile
         ? ["-c", `core.sshCommand=${forgejoCliSshCommandCreate(invocation.identityFile)}`]
         : []),
+      ...credentialArgs.data,
       url,
       destination,
     ]
@@ -1017,6 +1028,8 @@ async function forgejoCliWikiRun(
   const url = useSsh ? forgejoSshUrlApplyBase(selectedUrl, defaults.data.sshBase) : selectedUrl
   const destination = invocation.path ?? `./${metadata.data.name ?? repository.name}-wiki`
   const execute = options.execute ?? forgejoCliProcessExecute
+  const credentialArgs = await forgejoGitCredentialConfigArgsGet(url, { env: options.env })
+  if (!credentialArgs.success) return createResultError("forgejoCliRun", credentialArgs.errorMessage)
   const cloned = await execute({
     command: "git",
     args: [
@@ -1024,6 +1037,7 @@ async function forgejoCliWikiRun(
       ...(invocation.identityFile
         ? ["-c", `core.sshCommand=${forgejoCliSshCommandCreate(invocation.identityFile)}`]
         : []),
+      ...credentialArgs.data,
       url,
       destination,
     ],
@@ -1239,6 +1253,7 @@ async function forgejoCliInvocationRun(
   if (invocation.kind.startsWith("repo-"))
     return forgejoCliRepositoryRun(invocation as ForgejoCliRepositoryInvocation, { ...options, env })
   if (invocation.kind === "auth-list") return forgejoCliAuthListRun(env, invocation.style)
+  if (invocation.kind === "auth-git-credential") return forgejoCliGitCredentialRun(invocation.action, env, options)
   if (invocation.kind.startsWith("issue-"))
     return forgejoCliIssueRun(invocation as Extract<ForgejoCliInvocation, { kind: `issue-${string}` }>, {
       ...options,

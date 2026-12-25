@@ -5,17 +5,13 @@ import type { ForgejoConfiguration } from "../configuration/forgejoConfiguration
 import type { ForgejoResult } from "../errors/forgejoResult.js"
 import { forgejoHostParse } from "../hosts/forgejoHostParse.js"
 import { type ForgejoApplicationToken, forgejoApplicationTokenSchema } from "./forgejoApplicationTokenSchema.js"
+import { forgejoCredentialEnvironmentNamesResolve } from "./forgejoCredentialEnvironmentNamesResolve.js"
 
 type ForgejoCredentialsResolveOptions = {
   token?: unknown
   configuration?: ForgejoConfiguration
   configurationPath?: string
   env?: Record<string, string | undefined>
-}
-
-function forgejoCredentialEnvironmentNames(host: string): string[] {
-  const suffix = host.replace(/[^a-zA-Z0-9]/g, "_").toUpperCase()
-  return [`FORGEJO_TOKEN_${suffix}`, "FORGEJO_TOKEN"]
 }
 
 export async function forgejoCredentialsResolve(
@@ -33,7 +29,7 @@ export async function forgejoCredentialsResolve(
   }
 
   const env = options.env ?? process.env
-  for (const name of forgejoCredentialEnvironmentNames(host.data)) {
+  for (const name of forgejoCredentialEnvironmentNamesResolve(host.data)) {
     const token = env[name]
     if (token === undefined) continue
     const parsed = a.safeParse(forgejoApplicationTokenSchema, token)

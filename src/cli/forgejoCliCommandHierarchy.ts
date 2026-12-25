@@ -1106,6 +1106,10 @@ const forgejoCliCommandHierarchy: ForgejoCliCommand = {
         logout: { description: "Remove credentials for a host." },
         "use-ssh": { description: "Set whether a host prefers SSH for Git operations." },
         list: { description: "List hosts with stored credentials." },
+        "git-credential": {
+          description:
+            "Git credential helper (get|store|erase). Used by fo's clone/fetch/push; prints a stored token for its own host only.",
+        },
       },
     },
     config: {
