@@ -165,9 +165,9 @@ test("checks out a pull request with injected Git execution", async () => {
   expect(commands.map((command) => command.args)).toEqual([
     ["status", "--porcelain"],
     [
-      "fetch",
       "-c",
       "core.sshCommand=ssh -i /tmp/key",
+      "fetch",
       "ssh://git@ssh.git.contentoren.de:2222/owner/repo.git",
       "pull/7/head",
     ],

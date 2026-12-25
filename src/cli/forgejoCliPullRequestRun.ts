@@ -517,10 +517,10 @@ export async function forgejoCliPullRequestRun(
     if (!credentialArgs.success) return createResultError("forgejoCliPullRequestRun", credentialArgs.errorMessage)
     const fetchArgs = [
       ...credentialArgs.data,
-      "fetch",
       ...(ssh && invocation.identityFile
         ? ["-c", `core.sshCommand=${forgejoCliSshCommandCreate(invocation.identityFile)}`]
         : []),
+      "fetch",
       url,
       `pull/${reference.data.reference.number}/head`,
     ]
