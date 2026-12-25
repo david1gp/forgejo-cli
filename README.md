@@ -42,6 +42,7 @@ fo --host https://forgejo.example.test auth login --client-id YOUR_OAUTH_CLIENT_
 fo auth logout https://forgejo.example.test
 fo auth use-ssh false
 fo auth list
+fo repo clone owner/private-repo --no-ssh
 fo issue view owner/repo#1
 fo issue comment --repo owner/repo 1 --body "A comment"
 fo pr search --repo owner/repo --state open
@@ -79,6 +80,13 @@ PKCE. The OAuth client ID is resolved in this order: `--client-id`, `FORGEJO_OAU
 `FJ_OAUTH_CLIENT_ID`, `FORGEJO_CLIENT_ID`, or `FJ_CLIENT_ID`), `oauth_client_ids` in the Forgejo config file, and
 the built-in public IDs for supported hosts. Use `fo auth login --token TOKEN` for non-interactive automation;
 tokens are never printed.
+
+HTTPS clones, wiki clones, `pr checkout`, and `repo create --push` use the stored token for their own host without writing it
+to Git config or a remote URL. fo passes `-c credential.<origin>.helper=` plus `-c credential.<origin>.helper=!fo auth git-credential`
+for that command (clones also persist it in the new repository's `.git/config`, which holds no token). Hosts without a
+stored credential, anonymous clones, and SSH remain unchanged. `fo auth git-credential get` answers Git's helper protocol;
+`store` and `erase` are no-ops. Tokens are sent over HTTPS only, or over HTTP only when fo is configured with an
+`http://` base URL for that host.
 
 ## Persistent defaults
 
