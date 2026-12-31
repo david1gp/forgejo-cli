@@ -9,13 +9,8 @@ import { forgejoGitCredentialTransportAllowed } from "./forgejoGitCredentialTran
 
 export type ForgejoGitCredential = { username: string; password: string }
 
-// Forgejo accepts any username together with an application or OAuth token as password.
 const forgejoGitCredentialUsername = "oauth2"
 
-/**
- * Looks up the fo credential for exactly the requested host. Returns undefined
- * (no output for Git) when the host is unknown or the transport is not allowed.
- */
 export async function forgejoGitCredentialGet(
   request: ForgejoGitCredentialRequest,
   options: { env?: Record<string, string | undefined> } = {},

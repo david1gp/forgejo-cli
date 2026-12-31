@@ -3,7 +3,6 @@ import type { ForgejoResult } from "../errors/forgejoResult.js"
 
 export type ForgejoGitCredentialRequest = { protocol: string; host: string }
 
-/** Parses Git's credential-helper key=value input; a blank line ends the block. */
 export function forgejoGitCredentialInputParse(input: string): ForgejoResult<ForgejoGitCredentialRequest> {
   const op = "forgejoGitCredentialInputParse"
   const fields: Record<string, string> = {}

@@ -130,9 +130,7 @@ function forgejoCliOAuthStateCreate(): ForgejoResult<string> {
 async function forgejoCliOAuthReceiverClose(receiver: ForgejoOAuthLoopbackReceiver): Promise<void> {
   try {
     await receiver.close()
-  } catch {
-    // Receiver cleanup must not replace the authentication result.
-  }
+  } catch {}
 }
 
 async function forgejoCliHostForInvocation(

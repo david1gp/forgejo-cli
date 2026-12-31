@@ -40,12 +40,6 @@ function forgejoOAuthRandomValue(): string {
   return randomBytes(32).toString("base64url")
 }
 
-/**
- * Builds, but does not open, a Forgejo OAuth authorization URL.
- *
- * Forgejo installations have different OAuth applications, so `clientId` is
- * deliberately required and no host-specific client ID is bundled here.
- */
 export function forgejoOAuthAuthorizationCodePkceCreate(
   options: ForgejoOAuthAuthorizationCodePkceCreateOptions,
 ): ForgejoResult<ForgejoOAuthAuthorizationCodePkce> {

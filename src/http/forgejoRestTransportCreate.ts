@@ -81,9 +81,7 @@ function forgejoRestErrorMessage(body: string, statusText: string): string {
         if (messages.length > 0) return messages.join(", ")
       }
     }
-  } catch {
-    // A plain-text Forgejo error is handled below.
-  }
+  } catch {}
   return body.trim() || statusText || "Forgejo API request failed"
 }
 

@@ -13,11 +13,6 @@ function forgejoCliGitCredentialWrite(output: string, outputWrite?: ForgejoCliRu
   return createResult(null)
 }
 
-/**
- * Git credential helper protocol. `get` prints username/password only for a host with
- * a fo credential; otherwise it prints nothing so Git falls back to its own prompt.
- * `store` and `erase` are no-ops so Git never changes fo's stored credentials.
- */
 export async function forgejoCliGitCredentialRun(
   action: ForgejoCliGitCredentialAction,
   env: Record<string, string | undefined>,

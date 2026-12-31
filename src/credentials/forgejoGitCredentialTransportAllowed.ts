@@ -9,11 +9,6 @@ type ForgejoGitCredentialTransportAllowedOptions = {
   env: Record<string, string | undefined>
 }
 
-/**
- * Tokens travel over HTTPS only. Plain HTTP is allowed solely when fo itself is
- * configured (environment base URL or persisted default host) with an http:// URL
- * for this exact host.
- */
 export function forgejoGitCredentialTransportAllowed(options: ForgejoGitCredentialTransportAllowedOptions): boolean {
   if (options.protocol === "https") return true
   if (options.protocol !== "http") return false

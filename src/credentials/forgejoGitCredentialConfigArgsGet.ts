@@ -4,12 +4,6 @@ import type { ForgejoResult } from "../errors/forgejoResult.js"
 import { forgejoCredentialsHostConfiguredCheck } from "./forgejoCredentialsHostConfiguredCheck.js"
 import { forgejoGitCredentialTransportAllowed } from "./forgejoGitCredentialTransportAllowed.js"
 
-/**
- * Git `-c` arguments that make Git ask `fo auth git-credential` for the clone URL's
- * origin. Empty for SSH, local paths, anonymous hosts, or hosts without a fo credential,
- * so those commands behave exactly as before. Config is passed per command and does not
- * store the token.
- */
 export async function forgejoGitCredentialConfigArgsGet(
   url: string,
   options: { env?: Record<string, string | undefined> } = {},

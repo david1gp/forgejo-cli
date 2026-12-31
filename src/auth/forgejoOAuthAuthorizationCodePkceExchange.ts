@@ -22,11 +22,6 @@ const forgejoOAuthCodeVerifierSchema = a.pipe(
   a.regex(/^[A-Za-z0-9._~-]+$/),
 )
 
-/**
- * Exchanges an authorization code without browser or listener side effects.
- * The caller owns the redirect handling and must provide the OAuth app's
- * clientId; this package intentionally has no unsafe host-specific default.
- */
 export async function forgejoOAuthAuthorizationCodePkceExchange(
   options: ForgejoOAuthAuthorizationCodePkceExchangeOptions,
 ): Promise<ForgejoResult<ForgejoOAuthToken>> {

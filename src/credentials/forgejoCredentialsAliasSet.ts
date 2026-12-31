@@ -11,11 +11,6 @@ type ForgejoCredentialsAliasSetOptions = {
   homeDirectory?: string
 }
 
-/**
- * Stores an SSH host alias in the same direction as the Rust CLI: alias ->
- * HTTP/API host. Resolution is intentionally left to callers that construct
- * Git remotes; this API only manages the persisted compatibility metadata.
- */
 export async function forgejoCredentialsAliasSet(
   aliasInput: unknown,
   hostInput: unknown,

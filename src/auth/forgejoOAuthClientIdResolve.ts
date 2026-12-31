@@ -16,9 +16,6 @@ type ForgejoOAuthClientIdResolveOptions = {
 
 const forgejoOAuthClientIdSchema = a.pipe(a.string(), a.trim(), a.minLength(1))
 
-// These IDs are publicly embedded in the upstream CLI and are intentionally
-// limited to known public Forgejo installations. Private installations must
-// use --client-id, FORGEJO_OAUTH_CLIENT_ID, or oauth_client_ids in config.json.
 const forgejoOAuthKnownClientIds: Readonly<Record<string, string>> = {
   "codeberg.org": "19ac3dd0-e101-445d-aa60-d8ea3876bc5d",
   "code.forgejo.org": "ab67d8a2-72bd-42e8-ae05-937eaba31e24",

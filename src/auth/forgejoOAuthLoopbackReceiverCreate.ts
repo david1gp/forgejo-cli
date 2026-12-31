@@ -85,9 +85,7 @@ function forgejoOAuthLoopbackReceiverResponseSend(
     response.setHeader("Cache-Control", "no-store")
     response.setHeader("Content-Length", String(Buffer.byteLength(body)))
     response.end(body)
-  } catch {
-    // The receiver result remains authoritative when a client disconnects early.
-  }
+  } catch {}
 }
 
 function forgejoOAuthLoopbackReceiverStateMatches(expectedState: string, receivedState: string): boolean {
@@ -116,12 +114,6 @@ function forgejoOAuthLoopbackReceiverSuccessResponse(response: ForgejoOAuthLoopb
   )
 }
 
-/**
- * Starts a loopback-only OAuth callback receiver without opening a browser or exchanging credentials.
- *
- * The receiver uses an ephemeral port by default. Call `wait()` after starting the authorization flow;
- * it resolves once with the validated authorization code or a safe OAuth callback error.
- */
 async function forgejoOAuthLoopbackReceiverCreate(
   options: ForgejoOAuthLoopbackReceiverCreateOptions,
 ): Promise<ForgejoResult<ForgejoOAuthLoopbackReceiver>> {
